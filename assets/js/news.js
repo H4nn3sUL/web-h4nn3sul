@@ -89,6 +89,8 @@
   state.sources = state.sources !== false;
   state.extra = typeof state.extra === 'string' ? state.extra.slice(0, 400) : '';
 
+  const CLASSIC_PROMPT = 'Fasse die wichtigsten Ereignisse in Deutschland und weltweit aus den letzten Tagen und Wochen zusammen, die für den Sozialkundeunterricht und allgemein besonders relevant sind.';
+  let classicOn = false;
   function buildPrompt() {
     const period = PERIODS[state.period];
     const topics = state.topics.length ? state.topics.map(t => TOPIC_LABELS[t]).join(', ') : 'alle wichtigen Themen';
@@ -123,29 +125,35 @@
   }
   const promptEl = $('#promptText'), charsEl = $('#promptChars'), saveEl = $('#newsSaveState');
   function updatePrompt() {
-    const text = buildPrompt();
+    const text = classicOn ? CLASSIC_PROMPT : buildPrompt();
     promptEl.textContent = text;
+    const classicBtn = $('#classicPrompt');
+    if (classicBtn) classicBtn.setAttribute('aria-pressed', String(classicOn));
     charsEl.textContent = `${text.length} Zeichen`;
     const ok = store.set(K.news, state);
     saveEl.textContent = ok ? 'Einstellungen lokal gespeichert' : 'Speichern im Browser nicht möglich';
   }
-  $('#newsPeriod').addEventListener('change', e => { state.period = e.target.value; updatePrompt(); });
-  $('#newsGoal').addEventListener('change', e => { state.goal = e.target.value; updatePrompt(); });
-  $('#newsSources').addEventListener('change', e => { state.sources = e.target.checked; updatePrompt(); });
+  $('#classicPrompt').addEventListener('click', () => { classicOn = !classicOn; updatePrompt(); });
+  $('#newsPeriod').addEventListener('change', e => { classicOn = false; state.period = e.target.value; updatePrompt(); });
+  $('#newsGoal').addEventListener('change', e => { classicOn = false; state.goal = e.target.value; updatePrompt(); });
+  $('#newsSources').addEventListener('change', e => { classicOn = false; state.sources = e.target.checked; updatePrompt(); });
   let extraTimer;
-  $('#newsExtra').addEventListener('input', e => { state.extra = e.target.value.slice(0, 400); clearTimeout(extraTimer); extraTimer = setTimeout(updatePrompt, 180); });
+  $('#newsExtra').addEventListener('input', e => { classicOn = false; state.extra = e.target.value.slice(0, 400); clearTimeout(extraTimer); extraTimer = setTimeout(updatePrompt, 180); });
   $$('#newsTopics [data-topic]').forEach(btn => btn.addEventListener('click', () => {
+    classicOn = false;
     const t = btn.dataset.topic; const i = state.topics.indexOf(t);
     if (i >= 0) state.topics.splice(i, 1); else state.topics.push(t);
     btn.setAttribute('aria-pressed', String(i < 0));
     updatePrompt();
   }));
   $$('#newsFormat [data-format]').forEach(btn => btn.addEventListener('click', () => {
+    classicOn = false;
     state.format = btn.dataset.format;
     $$('#newsFormat [data-format]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     updatePrompt();
   }));
   $('#newsReset').addEventListener('click', () => {
+    classicOn = false;
     state = Object.assign({}, DEFAULTS, { topics: [...DEFAULTS.topics] });
     syncControls(); updatePrompt();
     HS.toast('Briefing-Einstellungen zurückgesetzt.', { timeout: 2400 });
