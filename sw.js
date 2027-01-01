@@ -5,7 +5,7 @@
  *  - Cross-origin requests (weather, markets APIs, tradingview, CAS library): never cached here.
  * Bump VERSION to invalidate everything on deploy.
  */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const SHELL_CACHE = `hs-shell-${VERSION}`;
 const RUNTIME_CACHE = `hs-runtime-${VERSION}`;
 

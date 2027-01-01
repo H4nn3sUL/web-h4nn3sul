@@ -7,27 +7,14 @@
   const ringC = 2 * Math.PI * 52;
 
   /* ---------------- Greeting, date, clock ---------------- */
-  const heroTitle = $('#hero-title');
   const heroDate = $('#hero-date-text');
   const heroClock = $('#hero-clock');
   const heroPlace = $('#hero-place');
   const clockFmt = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const clockShort = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' });
-  let lastGreeting = '';
-  function greetingFor(h) {
-    if (h >= 5 && h < 11) return 'Guten Morgen';
-    if (h >= 11 && h < 17) return 'Guten Tag';
-    if (h >= 17 && h < 22) return 'Guten Abend';
-    return 'Gute Nacht';
-  }
   function updateTime() {
     const now = new Date();
-    const g = greetingFor(now.getHours());
-    if (g !== lastGreeting) {
-      lastGreeting = g;
-      heroTitle.innerHTML = `${g},<br><em>Hannes.</em>`;
-    }
-    heroDate.textContent = `${HS.DE_LONG.format(now)} · ${(HS.weather.getPlace().name || 'Landau').split(',')[0]}`;
+    heroDate.textContent = HS.DE_LONG.format(now);
     heroClock.textContent = clockFmt.format(now);
     heroClock.dateTime = now.toISOString();
     updateClocks(now);
@@ -41,8 +28,7 @@
     const cur = cached.data.current;
     const info = HS.weather.wxInfo(cur.weather_code, cur.is_day);
     heroWx.textContent = `${Math.round(cur.temperature_2m)}° · ${info.text}`;
-    const place = cached.place ? cached.place.name.split(',')[0] : '';
-    heroPlace.textContent = place ? ` · ${place}` : '';
+    if (heroPlace) heroPlace.textContent = '';
   }
   function loadWeather() {
     HS.weather.get().then(res => { renderWeather(); if (res.stale && res.error) heroWx.textContent += ' (zuletzt aktualisiert)'; })

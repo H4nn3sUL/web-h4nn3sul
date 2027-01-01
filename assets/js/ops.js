@@ -1220,12 +1220,11 @@
   $('#voiceSpeak').addEventListener('click', () => {
     if (!('speechSynthesis' in window)) { toast('Sprachausgabe wird von diesem Browser nicht unterstützt.', { type: 'error' }); return; }
     if (speechSynthesis.speaking) { speechSynthesis.cancel(); $('#voiceStatus').textContent = 'Vorlesen gestoppt.'; return; }
-    const now = new Date(), h = now.getHours();
-    const greet = h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
+    const now = new Date();
     const open = loadTasks().filter(t => !t.done);
     const overdue = open.filter(t => { const d = HS.dueInfo(t.due); return d && d.overdue; }).length;
     const min = HS.timer.todayMinutes();
-    const text = `${greet}, Hannes. Es ist ${new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' }).format(now)} Uhr am ${HS.DE_LONG.format(now)}. Du hast ${open.length} offene ${open.length === 1 ? 'Aufgabe' : 'Aufgaben'}${overdue ? `, davon ${overdue} überfällig` : ''}. Heute sind ${min} Minuten Fokus zusammengekommen.`;
+    const text = `Es ist ${new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit' }).format(now)} Uhr. ${open.length} offene ${open.length === 1 ? 'Aufgabe' : 'Aufgaben'}${overdue ? `, davon ${overdue} überfällig` : ''}. Heute ${min} Minuten Fokus.`;
     const u = new SpeechSynthesisUtterance(text); u.lang = 'de-DE'; u.rate = 1.02;
     u.onstart = () => { $('#voiceStatus').textContent = 'Wird vorgelesen …'; };
     u.onend = () => { $('#voiceStatus').textContent = 'Vorlesen beendet.'; };

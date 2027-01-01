@@ -1,4 +1,4 @@
-# h4nn3sul · Persönlicher Schreibtisch
+# h4nn3sul · Arbeitsplatz
 
 Ein schneller, ruhiger, werbefreier Arbeitsplatz für den Browser – als statische Website ohne Build-Schritt, ohne Konto und ohne Tracking. Alle persönlichen Daten bleiben lokal im Browser (`localStorage`).
 
