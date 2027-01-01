@@ -160,7 +160,7 @@
   });
   const copyBtn = $('#copyPrompt');
   copyBtn.addEventListener('click', async () => {
-    const ok = await HS.copyText(buildPrompt(), 'Briefing-Prompt kopiert – jetzt in Grok, ChatGPT oder Perplexity einfügen.');
+    const ok = await HS.copyText(promptEl.textContent, 'Briefing-Prompt kopiert – jetzt in Grok, ChatGPT oder Perplexity einfügen.');
     if (ok) {
       const original = copyBtn.innerHTML;
       copyBtn.innerHTML = `${HS.icon('check')}<span>Kopiert!</span>`;
