@@ -1,2 +1,226 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>news desk | h4nn3sul</title><link rel="stylesheet" href="style.css"></head><body><div class="shell"><aside class="side"><a class="brand" href="index.html"><span class="sigil">h</span><span>h4nn3sul<small>personal intelligence</small></span></a><div class="navlabel">workspace</div><a class="nav" href="index.html"><i>◈</i> overview</a><a class="nav active" href="news.html"><i>◉</i> news desk</a><a class="nav" href="markets.html"><i>⌁</i> markets</a><a class="nav" href="math.html"><i>∑</i> math lab</a><a class="nav" href="chemistry.html"><i>⚗</i> chemistry lab</a><a class="nav" href="ops.html"><i>⌘</i> personal ops</a><div class="sidefoot"><span class="pulse"></span> systems ready<br><small>hannes scherthan</small></div></aside><main class="main"><header class="top"><span>01 / intelligence & briefing</span><a href="index.html">← command center</a></header><div class="content"><div class="pagehead"><div class="tag">NEWS DESK / SOURCES</div><h1>Catch up with context.</h1><p>Nachrichten direkt aus etablierten Redaktionen lesen oder den vorbereiteten Prompt kopieren und in Grok einfügen.</p></div><div class="panel"><div class="tag">GROK BRIEFING / COPY & PASTE</div><h2 style="margin-top:12px">Dein Nachrichten-Prompt</h2><p>Ein Klick kopiert den deutschen Prompt. Danach Grok öffnen und einfügen.</p><div class="output" id="prompt">Fasse die wichtigsten Ereignisse in Deutschland und weltweit aus den letzten Tagen und Wochen zusammen, die für den Sozialkundeunterricht und allgemein besonders relevant sind.</div><button class="btn copy" id="copy">PROMPT KOPIEREN</button><a class="btn" href="https://grok.com/" target="_blank" rel="noreferrer">GROK ÖFFNEN ↗</a><p class="smallnote">Der Prompt ist absichtlich allgemein gehalten. In Grok kannst du bei Bedarf „letzte 24 Stunden“, „letzte zwei Wochen“ oder einen anderen Zeitraum ergänzen. Bitte lass aktuelle Quellen verlinken.</p></div><div class="tag" style="margin:24px 0 10px">LIVE QUELLEN</div><div class="grid3"><article class="panel"><div class="tag">DEUTSCHLAND</div><h3>tagesschau</h3><p>Aktuelle Berichte, Liveblog und Hintergrund aus Deutschland.</p><a class="chip" href="https://www.tagesschau.de/" target="_blank" rel="noreferrer">TAGESSCHAU ÖFFNEN ↗</a></article><article class="panel"><div class="tag">WELT / ENGLISH</div><h3>dw news</h3><p>Internationale Nachrichten und Hintergründe, auch auf Englisch.</p><a class="chip" href="https://www.dw.com/en/top-stories/s-9097" target="_blank" rel="noreferrer">DW NEWS ÖFFNEN ↗</a></article><article class="panel"><div class="tag">SOZIALKUNDE</div><h3>bpb dossiers</h3><p>Hintergrundwissen zu Politik, Gesellschaft und aktuellen Themen.</p><a class="chip" href="https://www.bpb.de/themen/" target="_blank" rel="noreferrer">BPB THEMEN ↗</a></article></div><footer>H4NN3SUL <span>NEWS DESK</span></footer></div></main></div><script>document.querySelector('#copy').onclick=async()=>{let b=document.querySelector('#copy');try{await navigator.clipboard.writeText(document.querySelector('#prompt').textContent);b.textContent='KOPIERT ✓';setTimeout(()=>b.textContent='PROMPT KOPIEREN',1500)}catch{b.textContent='BITTE TEXT MARKIEREN'}}</script></body></html>
+<!doctype html>
+<html lang="de" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nachrichten — Briefing-Studio &amp; Quellen | h4nn3sul</title>
+  <meta name="description" content="Baue in Sekunden ein passendes Nachrichten-Briefing für Zeitraum, Themen und Ziel – und finde kuratierte, verlässliche Quellen aus Deutschland und der Welt.">
+  <meta name="author" content="Hannes Scherthan">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://h4nn3sul.github.io/web-h4nn3sul/news.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="h4nn3sul">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Nachrichten — Briefing-Studio &amp; Quellen | h4nn3sul">
+  <meta property="og:description" content="Briefing-Prompt nach Maß und 24 kuratierte Nachrichtenquellen.">
+  <meta property="og:url" content="https://h4nn3sul.github.io/web-h4nn3sul/news.html">
+  <meta property="og:image" content="https://h4nn3sul.github.io/web-h4nn3sul/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { try { var s = JSON.parse(localStorage.getItem('hs:settings') || '{}') || {}; var t = s.theme || 'system'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; document.documentElement.dataset.accent = s.accent || 'ember'; if (s.motion === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+  </script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/news.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="h4nn3sul – Startseite">
+        <span class="sigil" aria-hidden="true">h</span>
+        <span>h4nn3sul<small>persönlicher Schreibtisch</small></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html"><span data-icon="home"></span><span>Start</span></a>
+        <a href="news.html" aria-current="page"><span data-icon="news"></span><span>Nachrichten</span></a>
+        <a href="markets.html"><span data-icon="chart"></span><span>Märkte</span></a>
+        <a href="math.html"><span data-icon="sigma"></span><span>Mathe</span></a>
+        <a href="chemistry.html"><span data-icon="flask"></span><span>Chemie</span></a>
+        <a href="ops.html"><span data-icon="grid"></span><span>Tools</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn--sm header__search" type="button" data-palette-open aria-label="Befehlspalette öffnen (Strg + K)">
+          <span data-icon="search"></span><span class="btn__label">Suchen</span><kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn icon-btn--ghost" type="button" data-theme-toggle aria-label="Zu dunklem Design wechseln">
+          <span data-icon="moon" data-theme-icon="moon"></span>
+          <span data-icon="sun" data-theme-icon="sun"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="eyebrow"><span class="dot dot--accent"></span>01 — Nachrichten &amp; Kontext</p>
+        <h1 class="display">Auf dem Laufenden,<br><em>mit Kontext.</em></h1>
+        <p class="lede">Stelle dein Briefing nach Maß zusammen: Zeitraum, Themen, Ziel und Format. Der fertige Prompt ist in einem Klick kopiert – oder du stöberst direkt in kuratierten Quellen.</p>
+        <div class="cluster">
+          <a class="btn btn--primary" href="#briefing"><span data-icon="sparkles"></span>Briefing bauen</a>
+          <a class="btn" href="#quellen"><span data-icon="news"></span>Quellen durchsuchen</a>
+        </div>
+      </header>
+
+      <section id="briefing" class="section" aria-labelledby="briefing-title" style="padding-top:0">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Briefing-Studio</p>
+            <h2 id="briefing-title">Dein Prompt, deine Regeln.</h2>
+          </div>
+        </div>
+
+        <div class="prompt-layout">
+          <form class="card stack" id="briefingForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="newsPeriod">Zeitraum</label>
+                <select class="select" id="newsPeriod">
+                  <option value="day">Letzte 24 Stunden</option>
+                  <option value="d3">Letzte 3 Tage</option>
+                  <option value="week" selected>Letzte 7 Tage</option>
+                  <option value="d14">Letzte zwei Wochen</option>
+                  <option value="month">Letzter Monat</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="newsGoal">Ziel</label>
+                <select class="select" id="newsGoal">
+                  <option value="sozialkunde" selected>Sozialkunde-Unterricht</option>
+                  <option value="allgemein">Allgemeiner Überblick</option>
+                  <option value="kurz">Kurz &amp; knapp</option>
+                  <option value="analyse">Tiefe Analyse</option>
+                </select>
+              </div>
+              <div class="field span-all">
+                <span class="label" id="topicsLabel">Themenfokus</span>
+                <div class="chip-group" role="group" aria-labelledby="topicsLabel" id="newsTopics">
+                  <button class="chip" type="button" data-topic="deutschland" aria-pressed="true">Deutschland</button>
+                  <button class="chip" type="button" data-topic="welt" aria-pressed="true">Welt</button>
+                  <button class="chip" type="button" data-topic="politik" aria-pressed="true">Politik</button>
+                  <button class="chip" type="button" data-topic="wirtschaft" aria-pressed="false">Wirtschaft</button>
+                  <button class="chip" type="button" data-topic="technik" aria-pressed="false">Technik</button>
+                  <button class="chip" type="button" data-topic="wissenschaft" aria-pressed="false">Wissenschaft</button>
+                  <button class="chip" type="button" data-topic="klima" aria-pressed="false">Klima</button>
+                  <button class="chip" type="button" data-topic="kultur" aria-pressed="false">Kultur</button>
+                  <button class="chip" type="button" data-topic="sport" aria-pressed="false">Sport</button>
+                </div>
+                <p class="hint">Mehrere Themen sind möglich – leer bedeutet „alles Wichtige“.</p>
+              </div>
+              <div class="field">
+                <span class="label" id="formatLabel">Format</span>
+                <div class="chip-group" role="group" aria-labelledby="formatLabel" id="newsFormat">
+                  <button class="chip" type="button" data-format="punkte" aria-pressed="true">Stichpunkte</button>
+                  <button class="chip" type="button" data-format="absaetze" aria-pressed="false">Kurze Absätze</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">Quellen</span>
+                <label class="toggle" for="newsSources">
+                  <input type="checkbox" id="newsSources" checked>
+                  <span class="toggle__track" aria-hidden="true"></span>
+                  <span>Quelllinks verlangen</span>
+                </label>
+              </div>
+              <div class="field span-all">
+                <label class="label" for="newsExtra">Zusatzwunsch <span class="faint" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                <textarea class="textarea" id="newsExtra" rows="2" maxlength="400" placeholder="z. B. Fokus auf deutsche Innenpolitik, Bezug zu einem bestimmten Thema, einfache Sprache …"></textarea>
+              </div>
+            </div>
+            <div class="cluster" style="justify-content:space-between">
+              <button class="btn btn--ghost btn--sm" type="button" id="newsReset"><span data-icon="rotate"></span>Auf Standard zurücksetzen</button>
+              <span class="hint" id="newsSaveState" aria-live="polite">Einstellungen werden lokal gespeichert</span>
+            </div>
+          </form>
+
+          <aside class="card prompt-preview" aria-labelledby="prompt-title">
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Vorschau</p>
+                <h2 class="card__title" id="prompt-title">Dein Briefing-Prompt</h2>
+              </div>
+              <span class="badge" id="promptChars">0 Zeichen</span>
+            </div>
+            <div class="prompt-text" id="promptText" aria-live="polite"></div>
+            <div class="cluster" style="margin-top:1rem">
+              <button class="btn btn--primary" type="button" id="copyPrompt" style="flex:1"><span data-icon="copy"></span><span>Prompt kopieren</span></button>
+            </div>
+            <div class="prompt-meta">
+              <span>Danach einfügen in:</span>
+              <span class="cluster" style="gap:.4rem">
+                <a class="chip" href="https://grok.com/" target="_blank" rel="noopener noreferrer">Grok <span data-icon="arrowUpRight"></span></a>
+                <a class="chip" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <span data-icon="arrowUpRight"></span></a>
+                <a class="chip" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity <span data-icon="arrowUpRight"></span></a>
+              </span>
+            </div>
+            <p class="hint" style="margin-top:.8rem">Tipp: Ergänze im Chat „aus den letzten 24 Stunden“, wenn du ganz frische Meldungen willst. Prüfe wichtige Fakten immer an der Originalquelle.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="quellen" class="section" aria-labelledby="sources-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Kuratiert</p>
+            <h2 id="sources-title">Quellen, denen du trauen kannst.</h2>
+          </div>
+          <span class="badge" id="sourceCount" aria-live="polite">24 Quellen</span>
+        </div>
+        <div class="filter-bar">
+          <div class="search-field">
+            <span data-icon="search"></span>
+            <label class="visually-hidden" for="sourceSearch">Quellen durchsuchen</label>
+            <input class="input" id="sourceSearch" type="search" placeholder="Quelle suchen – z. B. Wirtschaft, Technik, Tagesschau …" autocomplete="off">
+          </div>
+          <div class="chip-group" role="group" aria-label="Nach Kategorie filtern" id="sourceFilters">
+            <button class="chip chip--accent" type="button" data-cat="alle" aria-pressed="true">Alle</button>
+            <button class="chip" type="button" data-cat="deutschland" aria-pressed="false">Deutschland</button>
+            <button class="chip" type="button" data-cat="welt" aria-pressed="false">Welt</button>
+            <button class="chip" type="button" data-cat="wirtschaft" aria-pressed="false">Wirtschaft</button>
+            <button class="chip" type="button" data-cat="wissen" aria-pressed="false">Wissen</button>
+            <button class="chip" type="button" data-cat="hintergrund" aria-pressed="false">Hintergrund</button>
+          </div>
+        </div>
+        <div class="source-grid" id="sourceGrid"></div>
+        <div class="state" id="sourceEmpty" hidden style="margin-top:1rem">
+          <span data-icon="search"></span>
+          <strong>Keine passende Quelle gefunden.</strong>
+          <span>Versuche einen allgemeineren Begriff oder setze die Filter zurück.</span>
+          <button class="btn btn--sm" type="button" id="sourceReset">Filter zurücksetzen</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Hannes Scherthan <span class="dot"></span> <span class="mono">h4nn3sul</span></span>
+      <div class="footer-links">
+        <button class="btn btn--ghost btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Tastenkürzel</button>
+        <a href="https://github.com/H4nn3sUL/web-h4nn3sul" target="_blank" rel="noopener">GitHub <span data-icon="arrowUpRight"></span></a>
+        <span class="badge">externe Links öffnen in neuem Tab</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Schnellnavigation">
+    <ul>
+      <li><a href="index.html"><span data-icon="home"></span>Start</a></li>
+      <li><a href="news.html" aria-current="page"><span data-icon="news"></span>News</a></li>
+      <li><a href="markets.html"><span data-icon="chart"></span>Märkte</a></li>
+      <li><a href="math.html"><span data-icon="sigma"></span>Mathe</a></li>
+      <li><a href="chemistry.html"><span data-icon="flask"></span>Chemie</a></li>
+      <li><a href="ops.html"><span data-icon="grid"></span>Tools</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

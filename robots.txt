@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://h4nn3sul.github.io/web-h4nn3sul/sitemap.xml

@@ -1,2 +1,372 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>chemistry lab | h4nn3sul</title><link rel="stylesheet" href="style.css"></head><body><div class="shell"><aside class="side"><a class="brand" href="index.html"><span class="sigil">h</span><span>h4nn3sul<small>personal intelligence</small></span></a><div class="navlabel">workspace</div><a class="nav" href="index.html"><i>◈</i> overview</a><a class="nav" href="news.html"><i>◉</i> news desk</a><a class="nav" href="markets.html"><i>⌁</i> markets</a><a class="nav" href="math.html"><i>∑</i> math lab</a><a class="nav active" href="chemistry.html"><i>⚗</i> chemistry lab</a><a class="nav" href="ops.html"><i>⌘</i> personal ops</a><div class="sidefoot"><span class="pulse"></span> systems ready<br><small>hannes scherthan</small></div></aside><main class="main"><header class="top"><span>04 / study systems / chemistry</span><a href="index.html">← command center</a></header><div class="content"><div class="pagehead"><div class="tag">CHEMISTRY LAB / CALCULATION TOOLS</div><h1>From reaction to process.</h1><p>Stoichiometry, theoretical and actual yield, limiting reactant, batch material balance and basic energy/cost estimates. Work in consistent units.</p></div><div class="row"><div class="panel"><div class="tag">STOICHIOMETRY / aA + bB → cP</div><p>Enter a balanced reaction’s coefficients, available reactant masses and molar masses. The calculation shows each conversion.</p><div class="row"><div><label class="label">COEFFICIENT A</label><input class="input" id="a" type="number" value="1" step="any"></div><div><label class="label">COEFFICIENT B</label><input class="input" id="b" type="number" value="1" step="any"></div></div><div class="row"><div><label class="label">COEFFICIENT PRODUCT P</label><input class="input" id="c" type="number" value="1" step="any"></div><div><label class="label">ACTUAL PRODUCT (g, optional)</label><input class="input" id="actual" type="number" placeholder="optional" step="any"></div></div><div class="row"><div><label class="label">MASS A (g)</label><input class="input" id="ma" type="number" value="10" step="any"></div><div><label class="label">MOLAR MASS A (g/mol)</label><input class="input" id="mma" type="number" value="58.44" step="any"></div></div><div class="row"><div><label class="label">MASS B (g)</label><input class="input" id="mb" type="number" value="10" step="any"></div><div><label class="label">MOLAR MASS B (g/mol)</label><input class="input" id="mmb" type="number" value="58.44" step="any"></div></div><label class="label">MOLAR MASS PRODUCT (g/mol)</label><input class="input" id="mmp" type="number" value="100" step="any"><br><button class="btn" id="stoich" style="margin-top:12px">CALCULATE + SHOW STEPS</button><div class="output" id="sto"></div></div><div class="panel"><div class="tag">BATCH BALANCE / ENERGY / COST</div><p>A transparent estimate from yield, raw-material mass and energy intensity. Add optional prices for a rough operating cost.</p><label class="label">PRODUCT OUTPUT (kg)</label><input class="input" id="prod" type="number" value="100" step="any"><label class="label">YIELD FRACTION (0–1)</label><input class="input" id="yield" type="number" value="0.85" step="any"><label class="label">SPECIFIC ENERGY USE (kWh/kg product)</label><input class="input" id="energy" type="number" value="0.8" step="any"><label class="label">ENERGY PRICE (€/kWh)</label><input class="input" id="ep" type="number" value="0.3" step="any"><label class="label">RAW MATERIAL COST (€)</label><input class="input" id="cost" type="number" value="50" step="any"><br><button class="btn" id="balance" style="margin-top:12px">ESTIMATE BALANCE</button><div class="output" id="bal"></div><p class="smallnote">Assumes one aggregate yield fraction and ignores recycle, purge, losses by stream, utilities other than energy, labor and capital.</p></div></div><div class="row"><div class="panel"><div class="tag">SOLUTION / ACID–BASE</div><h2 style="margin-top:8px">pH, dilution & gas law</h2><p>Introductory calculations assuming strong acids/bases fully dissociate, ideal gases, and compatible units.</p><label class="label">STRONG ACID OR BASE CONCENTRATION (mol/L)</label><input id="conc" class="input" type="number" value="0.01" step="any"><label class="label">TYPE</label><select id="acidType" class="input"><option value="acid">strong monoprotic acid</option><option value="base">strong monobasic base</option></select><button class="btn" id="phgo" style="margin-top:12px">CALCULATE pH</button><div class="output" id="phout"></div><div class="tag" style="margin-top:18px">IDEAL GAS EQUATION</div><div class="row"><div><label class="label">PRESSURE (kPa)</label><input id="pressure" class="input" type="number" value="101.325"></div><div><label class="label">VOLUME (L)</label><input id="volume" class="input" type="number" value="24.5"></div></div><div class="row"><div><label class="label">TEMPERATURE (K)</label><input id="temp" class="input" type="number" value="298.15"></div><div><label class="label">GAS CONSTANT R (kPa·L/mol·K)</label><input id="gasR" class="input" type="number" value="8.314462618"></div></div><button class="btn" id="gasgo" style="margin-top:12px">SOLVE FOR AMOUNT</button><div class="output" id="gasout"></div></div><div class="panel"><div class="tag">DILUTION / c₁v₁ = c₂v₂</div><h2 style="margin-top:8px">Dilution planner</h2><p>For conserved solute amount with no reaction or volume contraction.</p><label class="label">STOCK CONCENTRATION c₁ (mol/L)</label><input id="c1" class="input" type="number" value="1" step="any"><label class="label">TARGET CONCENTRATION c₂ (mol/L)</label><input id="c2" class="input" type="number" value="0.1" step="any"><label class="label">FINAL VOLUME v₂ (mL)</label><input id="v2" class="input" type="number" value="250" step="any"><button class="btn" id="dilute" style="margin-top:12px">CALCULATE STOCK VOLUME</button><div class="output" id="dilout"></div><div class="tag" style="margin-top:20px">UNIT REMINDERS</div><p>n = m/M · c = n/V · ideal gas: pV = nRT · mass balance: input = output + accumulation (for a closed batch without losses).</p></div></div><div class="panel"><div class="tag">SCOPE / LIMITS</div><h2 style="margin-top:8px">Built for learning, not plant operation.</h2><p>These first calculators support a simplified reaction with two reactants and one product. They do not balance arbitrary chemical equations, solve equilibrium or kinetics, design continuous/discontinuous equipment, or include validated thermodynamic/safety models. Never use the outputs for laboratory or industrial operating decisions without a qualified review.</p><div class="chips"><a class="chip" href="https://www.chemie.de/tools/" target="_blank" rel="noreferrer">CHEMISTRY REFERENCE ↗</a><a class="chip" href="https://www.periodensystem-online.de/" target="_blank" rel="noreferrer">PERIODIC TABLE ↗</a></div></div><footer>H4NN3SUL <span>CHEMISTRY LAB · EDUCATIONAL ESTIMATES</span></footer></div></main></div><script>const $=s=>document.querySelector(s),n=id=>Number($('#'+id).value),f=x=>Number(x.toPrecision(6)).toString();$('#stoich').onclick=()=>{let [a,b,c,ma,mma,mb,mmb,mmp]=['a','b','c','ma','mma','mb','mmb','mmp'].map(n);if([a,b,c,ma,mma,mb,mmb,mmp].some(x=>!Number.isFinite(x)||x<=0)){$('#sto').textContent='All coefficients, masses and molar masses must be positive.';return}let na=ma/mma,nb=mb/mmb,xa=na/a,xb=nb/b,extent=Math.min(xa,xb),lim=xa<=xb?'A':'B',np=extent*c,mp=np*mmp,actual=n('actual');$('#sto').textContent='1  n(A) = m/M = '+f(ma)+'/'+f(mma)+' = '+f(na)+' mol\n2  n(B) = m/M = '+f(mb)+'/'+f(mmb)+' = '+f(nb)+' mol\n3  reaction extent candidates: n(A)/a = '+f(xa)+' mol; n(B)/b = '+f(xb)+' mol\n4  limiting reactant: '+lim+'; extent ξ = '+f(extent)+' mol\n5  theoretical product: n(P) = c·ξ = '+f(np)+' mol; m(P) = n·M = '+f(mp)+' g'+(actual>0?'\n6  percent yield = actual/theoretical × 100 = '+f(100*actual/mp)+'%':'')};$('#balance').onclick=()=>{let p=n('prod'),y=n('yield'),e=n('energy'),ep=n('ep'),c=n('cost');if(![p,y,e,ep,c].every(Number.isFinite)||p<0||y<=0||y>1||e<0||ep<0||c<0){$('#bal').textContent='Use nonnegative values and a yield between 0 and 1.';return}let feed=p/y,kwh=p*e;$('#bal').textContent='1  required feed at stated yield = product/yield = '+f(feed)+' kg\n2  process loss estimate = feed − product = '+f(feed-p)+' kg\n3  energy = product × intensity = '+f(kwh)+' kWh\n4  energy cost = '+f(kwh)+' × €'+f(ep)+' = €'+f(kwh*ep)+'\n5  raw material + energy estimate = €'+f(c+kwh*ep)};$('#stoich').click();$('#balance').click();document.querySelector('#phgo').onclick=()=>{let c=Number(document.querySelector('#conc').value),t=document.querySelector('#acidType').value,o=document.querySelector('#phout');if(!(c>0)){o.textContent='Concentration must be above zero.';return}let p=t==='acid'?-Math.log10(c):14+Math.log10(c);o.textContent='Assumption: complete dissociation at 25 °C.\n'+(t==='acid'?'pH = −log₁₀(c) = ':'pOH = −log₁₀(c); pH = 14 − pOH = ')+p.toFixed(4)+'\nThis is an ideal strong acid/base estimate.'};document.querySelector('#gasgo').onclick=()=>{let p=Number(document.querySelector('#pressure').value),v=Number(document.querySelector('#volume').value),t=Number(document.querySelector('#temp').value),r=Number(document.querySelector('#gasR').value),o=document.querySelector('#gasout');if([p,v,t,r].some(x=>!(x>0))){o.textContent='All inputs must be positive.';return}let n=p*v/(r*t);o.textContent='n = pV/(RT)\n= ('+p+' kPa × '+v+' L) / ('+r+' × '+t+' K)\n= '+n.toFixed(5)+' mol\nAssumption: ideal gas.'};document.querySelector('#dilute').onclick=()=>{let c1=Number(document.querySelector('#c1').value),c2=Number(document.querySelector('#c2').value),v=Number(document.querySelector('#v2').value),o=document.querySelector('#dilout');if(!(c1>0&&c2>0&&v>0&&c2<=c1)){o.textContent='Use positive values and c₂ ≤ c₁.';return}let v1=c2*v/c1;o.textContent='v₁ = c₂v₂/c₁\n= '+c2+' × '+v+' / '+c1+'\n= '+v1.toFixed(3)+' mL stock\nAdd solvent to a final volume of '+v+' mL.'};document.querySelector('#phgo').click();document.querySelector('#gasgo').click();document.querySelector('#dilute').click();</script></body></html>
+<!doctype html>
+<html lang="de" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chemie-Labor — Rechner &amp; Periodensystem | h4nn3sul</title>
+  <meta name="description" content="Chemie-Labor: Molmasse mit Zusammensetzung, Stöchiometrie mit Rechenweg, Gleichungen ausgleichen, Batch-Bilanz, pH, Gasgesetz, Verdünnung und ein interaktives Periodensystem mit 118 Elementen.">
+  <meta name="author" content="Hannes Scherthan">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://h4nn3sul.github.io/web-h4nn3sul/chemistry.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="h4nn3sul">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Chemie-Labor — Rechner &amp; Periodensystem | h4nn3sul">
+  <meta property="og:description" content="Stöchiometrie, Molmasse, Gleichungen ausgleichen, pH, Gasgesetz und 118 Elemente interaktiv.">
+  <meta property="og:url" content="https://h4nn3sul.github.io/web-h4nn3sul/chemistry.html">
+  <meta property="og:image" content="https://h4nn3sul.github.io/web-h4nn3sul/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { try { var s = JSON.parse(localStorage.getItem('hs:settings') || '{}') || {}; var t = s.theme || 'system'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; document.documentElement.dataset.accent = s.accent || 'ember'; if (s.motion === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+  </script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/elements.js" defer></script>
+  <script src="assets/js/chemistry.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="h4nn3sul – Startseite">
+        <span class="sigil" aria-hidden="true">h</span>
+        <span>h4nn3sul<small>persönlicher Schreibtisch</small></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html"><span data-icon="home"></span><span>Start</span></a>
+        <a href="news.html"><span data-icon="news"></span><span>Nachrichten</span></a>
+        <a href="markets.html"><span data-icon="chart"></span><span>Märkte</span></a>
+        <a href="math.html"><span data-icon="sigma"></span><span>Mathe</span></a>
+        <a href="chemistry.html" aria-current="page"><span data-icon="flask"></span><span>Chemie</span></a>
+        <a href="ops.html"><span data-icon="grid"></span><span>Tools</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn--sm header__search" type="button" data-palette-open aria-label="Befehlspalette öffnen (Strg + K)">
+          <span data-icon="search"></span><span class="btn__label">Suchen</span><kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn icon-btn--ghost" type="button" data-theme-toggle aria-label="Zu dunklem Design wechseln">
+          <span data-icon="moon" data-theme-icon="moon"></span>
+          <span data-icon="sun" data-theme-icon="sun"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="eyebrow"><span class="dot dot--accent"></span>04 — Stoffe &amp; Reaktionen</p>
+        <h1 class="display">Chemie-Labor –<br><em>von Reaktion zu Prozess.</em></h1>
+        <p class="lede">Molmassen, Stöchiometrie, Gleichungen ausgleichen, pH-Werte, Gasgesetz und Verdünnung – jeder Schritt nachvollziehbar. Dazu das komplette Periodensystem mit 118 Elementen.</p>
+      </header>
+
+      <nav class="subnav" aria-label="Werkzeuge auf dieser Seite">
+        <a class="chip" href="#molmasse">Molmasse</a>
+        <a class="chip" href="#stoechiometrie">Stöchiometrie</a>
+        <a class="chip" href="#gleichung">Ausgleichen</a>
+        <a class="chip" href="#bilanz">Bilanz</a>
+        <a class="chip" href="#ph">pH</a>
+        <a class="chip" href="#gas">Gasgesetz</a>
+        <a class="chip" href="#verduennung">Verdünnung</a>
+        <a class="chip" href="#periodensystem">Periodensystem</a>
+      </nav>
+
+      <div class="tool-grid">
+        <!-- 01 Molmasse -->
+        <section class="card tool-card span-all" id="molmasse" aria-labelledby="mm-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">01</span> Formel &amp; Zusammensetzung</p>
+              <h2 class="card__title" id="mm-title">Molmasse-Rechner</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="mmFormula">Summenformel <span class="faint" style="text-transform:none;letter-spacing:0">(Klammern und Hydrate wie ·5H2O möglich)</span></label>
+                <div class="inline-form">
+                  <input class="input mono" id="mmFormula" value="CuSO4·5H2O" autocomplete="off" spellcheck="false" placeholder="z. B. Ca(OH)2 oder CuSO4·5H2O">
+                  <button class="btn btn--primary" type="button" id="mmGo"><span data-icon="flask"></span>Berechnen</button>
+                </div>
+                <div class="formula-chips" aria-label="Beispiele">
+                  <button type="button" data-formula="H2O">H₂O</button>
+                  <button type="button" data-formula="NaCl">NaCl</button>
+                  <button type="button" data-formula="H2SO4">H₂SO₄</button>
+                  <button type="button" data-formula="Ca(OH)2">Ca(OH)₂</button>
+                  <button type="button" data-formula="C6H12O6">C₆H₁₂O₆</button>
+                  <button type="button" data-formula="CuSO4·5H2O">CuSO₄·5H₂O</button>
+                  <button type="button" data-formula="K4[Fe(CN)6]">K₄[Fe(CN)₆]</button>
+                  <button type="button" data-formula="Fe2O3">Fe₂O₃</button>
+                </div>
+              </div>
+            </div>
+            <div id="mmOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 02 Stöchiometrie -->
+        <section class="card tool-card" id="stoechiometrie" aria-labelledby="sto-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">02</span> Reaktion · aA + bB → cP</p>
+              <h2 class="card__title" id="sto-title">Stöchiometrie</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <p class="hint" style="margin:0">Koeffizienten, vorhandene Massen und Molmassen eingeben – begrenzender Reaktor, Ausbeute und Rechenweg werden gezeigt.</p>
+            <div class="form-grid form-grid--3">
+              <div class="field"><label class="label" for="stoA">Koeff. a</label><input class="input input--sm mono" id="stoA" type="number" value="1" step="any" min="0"></div>
+              <div class="field"><label class="label" for="stoB">Koeff. b</label><input class="input input--sm mono" id="stoB" type="number" value="1" step="any" min="0"></div>
+              <div class="field"><label class="label" for="stoC">Koeff. c</label><input class="input input--sm mono" id="stoC" type="number" value="1" step="any" min="0"></div>
+              <div class="field"><label class="label" for="stoMa">Masse A (g)</label><input class="input input--sm mono" id="stoMa" type="number" value="10" step="any"></div>
+              <div class="field"><label class="label" for="stoMma">Molmasse A (g/mol)</label><input class="input input--sm mono" id="stoMma" type="number" value="58.44" step="any"></div>
+              <div class="field"><label class="label" for="stoMb">Masse B (g)</label><input class="input input--sm mono" id="stoMb" type="number" value="10" step="any"></div>
+              <div class="field"><label class="label" for="stoMmb">Molmasse B (g/mol)</label><input class="input input--sm mono" id="stoMmb" type="number" value="58.44" step="any"></div>
+              <div class="field"><label class="label" for="stoMmp">Molmasse P (g/mol)</label><input class="input input--sm mono" id="stoMmp" type="number" value="100" step="any"></div>
+              <div class="field"><label class="label" for="stoActual">Tatsächl. Produkt (g, optional)</label><input class="input input--sm mono" id="stoActual" type="number" step="any" placeholder="optional"></div>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="stoGo"><span data-icon="flask"></span>Berechnen &amp; Rechenweg</button>
+              <span class="hint" style="margin:0">Tipp: Molmassen oben berechnen und übertragen.</span>
+            </div>
+            <div id="stoOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 03 Gleichung ausgleichen -->
+        <section class="card tool-card" id="gleichung" aria-labelledby="eq-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">03</span> Reaktionsgleichungen</p>
+              <h2 class="card__title" id="eq-title">Gleichung ausgleichen</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="field">
+              <label class="label" for="eqInput">Unausgeglichene Gleichung</label>
+              <input class="input mono" id="eqInput" value="Fe2O3 + CO -> Fe + CO2" autocomplete="off" spellcheck="false" placeholder="z. B. C3H8 + O2 -> CO2 + H2O">
+              <span class="hint">Edukte und Produkte mit <span class="mono">+</span> trennen, Pfeil <span class="mono">-&gt;</span> oder <span class="mono">=</span>. Phasenangaben wie (s), (l), (g), (aq) werden ignoriert.</span>
+            </div>
+            <div class="formula-chips" aria-label="Beispiele">
+              <button type="button" data-eq="Fe2O3 + CO -> Fe + CO2">Fe₂O₃ + CO</button>
+              <button type="button" data-eq="C3H8 + O2 -> CO2 + H2O">Propan verbrennen</button>
+              <button type="button" data-eq="KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O">KMnO₄ + HCl</button>
+              <button type="button" data-eq="NH3 + O2 -> NO + H2O">NH₃ + O₂</button>
+              <button type="button" data-eq="Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O">Ca(OH)₂ + H₃PO₄</button>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="eqGo"><span data-icon="sparkles"></span>Ausgleichen</button>
+            </div>
+            <div id="eqOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 04 Batch -->
+        <section class="card tool-card" id="bilanz" aria-labelledby="bal-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">04</span> Prozess · Energie &amp; Kosten</p>
+              <h2 class="card__title" id="bal-title">Batch-Bilanz</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <p class="hint" style="margin:0">Transparente Schätzung aus Ausbeute, Einsatzmasse, Energieintensität und optionalen Preisen.</p>
+            <div class="form-grid">
+              <div class="field"><label class="label" for="balProd">Produktausstoß (kg)</label><input class="input input--sm mono" id="balProd" type="number" value="100" step="any"></div>
+              <div class="field"><label class="label" for="balYield">Ausbeute (0–1)</label><input class="input input--sm mono" id="balYield" type="number" value="0.85" step="any"></div>
+              <div class="field"><label class="label" for="balEnergy">Spezif. Energie (kWh/kg)</label><input class="input input--sm mono" id="balEnergy" type="number" value="0.8" step="any"></div>
+              <div class="field"><label class="label" for="balEp">Energiepreis (€/kWh)</label><input class="input input--sm mono" id="balEp" type="number" value="0.3" step="any"></div>
+              <div class="field span-all"><label class="label" for="balCost">Rohstoffkosten (€)</label><input class="input input--sm mono" id="balCost" type="number" value="50" step="any"></div>
+            </div>
+            <div class="cluster"><button class="btn btn--primary btn--sm" type="button" id="balGo"><span data-icon="chart"></span>Bilanz schätzen</button></div>
+            <div id="balOut" aria-live="polite"></div>
+            <p class="hint" style="margin:0">Vereinfachtes Modell: eine Ausbeutefraktion, keine Kreisläufe, Nebenströme, Arbeit oder Kapitalkosten.</p>
+          </div>
+        </section>
+
+        <!-- 05 pH -->
+        <section class="card tool-card" id="ph" aria-labelledby="ph-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">05</span> Säuren &amp; Basen</p>
+              <h2 class="card__title" id="ph-title">pH-Rechner</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="phType">Typ (25 °C)</label>
+                <select class="select input--sm" id="phType">
+                  <option value="acid">Starke einprotonige Säure</option>
+                  <option value="base">Starke einwertige Base</option>
+                  <option value="weakacid">Schwache Säure (Kₐ)</option>
+                  <option value="weakbase">Schwache Base (Kᵦ)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="phConc">Konzentration c₀ (mol/L)</label>
+                <input class="input input--sm mono" id="phConc" type="number" value="0.01" step="any">
+              </div>
+              <div class="field span-all" id="phKaField" hidden>
+                <label class="label" for="phKa">Gleichgewichtskonstante Kₐ bzw. Kᵦ</label>
+                <input class="input input--sm mono" id="phKa" type="number" value="1.8e-5" step="any">
+              </div>
+            </div>
+            <div class="cluster"><button class="btn btn--primary btn--sm" type="button" id="phGo"><span data-icon="droplet"></span>pH berechnen</button></div>
+            <div id="phOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 06 Gasgesetz -->
+        <section class="card tool-card" id="gas" aria-labelledby="gas-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">06</span> Ideales Gas · pV = nRT</p>
+              <h2 class="card__title" id="gas-title">Gasgesetz</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="form-grid">
+              <div class="field span-all">
+                <label class="label" for="gasSolve">Gesuchte Größe</label>
+                <select class="select input--sm" id="gasSolve">
+                  <option value="n">Stoffmenge n (mol)</option>
+                  <option value="p">Druck p (kPa)</option>
+                  <option value="V">Volumen V (L)</option>
+                  <option value="T">Temperatur T (K)</option>
+                </select>
+              </div>
+              <div class="field"><label class="label" for="gasP">Druck p (kPa)</label><input class="input input--sm mono" id="gasP" type="number" value="101.325" step="any"></div>
+              <div class="field"><label class="label" for="gasV">Volumen V (L)</label><input class="input input--sm mono" id="gasV" type="number" value="24.5" step="any"></div>
+              <div class="field"><label class="label" for="gasT">Temperatur T (K)</label><input class="input input--sm mono" id="gasT" type="number" value="298.15" step="any"></div>
+              <div class="field"><label class="label" for="gasN">Stoffmenge n (mol)</label><input class="input input--sm mono" id="gasN" type="number" value="1" step="any" disabled></div>
+              <div class="field span-all"><label class="label" for="gasR">Gaskonstante R (kPa·L/(mol·K))</label><input class="input input--sm mono" id="gasR" type="number" value="8.314462618" step="any"></div>
+            </div>
+            <div class="cluster"><button class="btn btn--primary btn--sm" type="button" id="gasGo"><span data-icon="wind"></span>Berechnen</button></div>
+            <div id="gasOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 07 Verdünnung -->
+        <section class="card tool-card" id="verduennung" aria-labelledby="dil-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">07</span> Lösungen · c₁V₁ = c₂V₂</p>
+              <h2 class="card__title" id="dil-title">Verdünnungsplaner</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <p class="hint" style="margin:0">Für konstante Stoffmenge ohne Reaktion und Volumenkontraktion.</p>
+            <div class="form-grid">
+              <div class="field"><label class="label" for="dilC1">Stammlösung c₁ (mol/L)</label><input class="input input--sm mono" id="dilC1" type="number" value="1" step="any"></div>
+              <div class="field"><label class="label" for="dilC2">Zielkonzentration c₂ (mol/L)</label><input class="input input--sm mono" id="dilC2" type="number" value="0.1" step="any"></div>
+              <div class="field span-all"><label class="label" for="dilV2">Zielvolumen V₂ (mL)</label><input class="input input--sm mono" id="dilV2" type="number" value="250" step="any"></div>
+            </div>
+            <div class="cluster"><button class="btn btn--primary btn--sm" type="button" id="dilGo"><span data-icon="droplet"></span>Stammvolumen berechnen</button></div>
+            <div id="dilOut" aria-live="polite"></div>
+            <p class="hint" style="margin:0">n = m/M · c = n/V · pV = nRT · Massenbilanz: Input = Output + Akkumulation.</p>
+          </div>
+        </section>
+
+        <!-- 08 Periodensystem -->
+        <section class="card span-all" id="periodensystem" aria-labelledby="pt-title">
+          <div class="card__head" style="flex-wrap:wrap;gap:.9rem">
+            <div>
+              <p class="eyebrow"><span class="tool-num">08</span> 118 Elemente · interaktiv</p>
+              <h2 class="card__title" id="pt-title">Periodensystem</h2>
+              <p class="card__sub">Element anklicken für Details. Nach Symbol oder Namen suchen und nach Kategorien filtern.</p>
+            </div>
+            <div class="cluster">
+              <div class="search-field" style="min-width:12rem">
+                <span data-icon="search"></span>
+                <label class="visually-hidden" for="ptSearch">Element suchen</label>
+                <input class="input input--sm" id="ptSearch" type="search" placeholder="Symbol oder Name …" autocomplete="off">
+              </div>
+              <label class="visually-hidden" for="ptCat">Kategorie filtern</label>
+              <select class="select input--sm" id="ptCat" style="width:auto">
+                <option value="all">Alle Kategorien</option>
+                <option value="alkali">Alkalimetalle</option>
+                <option value="alkaline">Erdalkalimetalle</option>
+                <option value="transition">Übergangsmetalle</option>
+                <option value="post-transition">Post-Übergangsmetalle</option>
+                <option value="metalloid">Halbmetalle</option>
+                <option value="nonmetal">Nichtmetalle</option>
+                <option value="halogen">Halogene</option>
+                <option value="noble">Edelgase</option>
+                <option value="lanthanide">Lanthanoide</option>
+                <option value="actinide">Actinoide</option>
+                <option value="unknown">Unbekannt</option>
+              </select>
+            </div>
+          </div>
+          <div class="ptable-layout">
+            <div>
+              <div class="ptable-wrap">
+                <div class="ptable" id="ptable" role="group" aria-label="Periodensystem der Elemente"></div>
+              </div>
+              <div class="legend-list" id="ptLegend" aria-hidden="true"></div>
+              <p class="hint" id="ptCount" aria-live="polite">118 Elemente</p>
+            </div>
+            <aside class="card" style="background:var(--surface-2)" id="elementPanel" aria-live="polite">
+              <div id="elementDetail" class="element-detail">
+                <div class="state state--compact" style="border:0;padding:0;align-items:flex-start">
+                  <span data-icon="flask"></span>
+                  <strong>Kein Element ausgewählt</strong>
+                  <span class="small muted">Klicke auf ein Feld im Periodensystem, um Symbol, Name, Atommasse und Kategorie zu sehen.</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 09 Referenzen -->
+        <section class="card span-all" aria-labelledby="cheref-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">Nachschlagen</p>
+              <h2 class="card__title" id="cheref-title">Referenzen &amp; Grenzen</h2>
+            </div>
+          </div>
+          <p class="small muted" style="margin-bottom:.9rem;max-width:70ch">Diese Rechner sind für den Unterricht gedacht – keine Labor- oder Betriebsauslegung. Für echte Anwendungen immer validierte Daten und qualifizierte Prüfung verwenden.</p>
+          <div class="cluster">
+            <a class="chip" href="https://www.chemie.de/tools/" target="_blank" rel="noopener noreferrer">chemie.de Tools <span data-icon="arrowUpRight"></span></a>
+            <a class="chip" href="https://www.periodensystem-online.de/" target="_blank" rel="noopener noreferrer">Periodensystem online <span data-icon="arrowUpRight"></span></a>
+            <a class="chip" href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubChem <span data-icon="arrowUpRight"></span></a>
+            <a class="chip" href="https://www.chemgapedia.de/" target="_blank" rel="noopener noreferrer">ChemgaPedia <span data-icon="arrowUpRight"></span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Hannes Scherthan <span class="dot"></span> <span class="mono">h4nn3sul</span></span>
+      <div class="footer-links">
+        <button class="btn btn--ghost btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Tastenkürzel</button>
+        <a href="https://github.com/H4nn3sUL/web-h4nn3sul" target="_blank" rel="noopener">GitHub <span data-icon="arrowUpRight"></span></a>
+        <span class="badge">Bildungs-Schätzungen</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Schnellnavigation">
+    <ul>
+      <li><a href="index.html"><span data-icon="home"></span>Start</a></li>
+      <li><a href="news.html"><span data-icon="news"></span>News</a></li>
+      <li><a href="markets.html"><span data-icon="chart"></span>Märkte</a></li>
+      <li><a href="math.html"><span data-icon="sigma"></span>Mathe</a></li>
+      <li><a href="chemistry.html" aria-current="page"><span data-icon="flask"></span>Chemie</a></li>
+      <li><a href="ops.html"><span data-icon="grid"></span>Tools</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/web-h4nn3sul/">
+  <title>Seite nicht gefunden (404) · h4nn3sul</title>
+  <meta name="description" content="Diese Seite existiert nicht. Zurück zur Startseite von h4nn3sul.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { try { var s = JSON.parse(localStorage.getItem('hs:settings') || '{}') || {}; var t = s.theme || 'system'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; document.documentElement.dataset.accent = s.accent || 'ember'; if (s.motion === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+  </script>
+  <script src="assets/js/core.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="h4nn3sul – Startseite">
+        <span class="sigil" aria-hidden="true">h</span>
+        <span>h4nn3sul<small>persönlicher Schreibtisch</small></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html"><span data-icon="home"></span><span>Start</span></a>
+        <a href="news.html"><span data-icon="news"></span><span>Nachrichten</span></a>
+        <a href="markets.html"><span data-icon="chart"></span><span>Märkte</span></a>
+        <a href="math.html"><span data-icon="sigma"></span><span>Mathe</span></a>
+        <a href="chemistry.html"><span data-icon="flask"></span><span>Chemie</span></a>
+        <a href="ops.html"><span data-icon="grid"></span><span>Tools</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn--sm header__search" type="button" data-palette-open aria-label="Befehlspalette öffnen (Strg + K)">
+          <span data-icon="search"></span><span class="btn__label">Suchen</span><kbd>?K</kbd>
+        </button>
+        <button class="icon-btn icon-btn--ghost" type="button" data-theme-toggle aria-label="Zu dunklem Design wechseln">
+          <span data-icon="moon" data-theme-icon="moon"></span>
+          <span data-icon="sun" data-theme-icon="sun"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container section">
+    <section class="error-page" aria-labelledby="errTitle">
+      <div>
+        <p class="eyebrow">Fehler 404</p>
+        <div class="error-page__code" aria-hidden="true">404</div>
+        <h1 id="errTitle">Diese Seite gibt es nicht.</h1>
+        <p class="lede" style="margin:.75rem auto 1.5rem;max-width:34rem">Vielleicht wurde die Adresse vertippt, oder die Seite ist umgezogen. Kein Problem – hier geht es weiter:</p>
+        <div class="cluster" style="justify-content:center">
+          <a class="btn btn--primary" href="index.html"><span data-icon="home"></span>Zur Startseite</a>
+          <a class="btn" href="ops.html"><span data-icon="grid"></span>Zu den Tools</a>
+          <button class="btn btn--ghost" type="button" data-palette-open><span data-icon="search"></span>Befehle durchsuchen</button>
+        </div>
+        <p class="hint" style="margin-top:1.25rem">Nützliche Abkürzungen:
+          <a href="math.html">Mathe-Labor</a> ·
+          <a href="chemistry.html">Chemie-Labor</a> ·
+          <a href="news.html">Nachrichten</a> ·
+          <a href="markets.html">Märkte</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Hannes Scherthan <span class="dot"></span> <span class="mono">h4nn3sul</span></span>
+      <div class="footer-links">
+        <button class="btn btn--ghost btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Tastenkürzel</button>
+        <a href="https://github.com/H4nn3sUL/web-h4nn3sul" target="_blank" rel="noopener">GitHub <span data-icon="arrowUpRight"></span></a>
+        <span class="badge">lokal gespeichert</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Schnellnavigation">
+    <ul>
+      <li><a href="index.html"><span data-icon="home"></span>Start</a></li>
+      <li><a href="news.html"><span data-icon="news"></span>News</a></li>
+      <li><a href="markets.html"><span data-icon="chart"></span>Märkte</a></li>
+      <li><a href="math.html"><span data-icon="sigma"></span>Mathe</a></li>
+      <li><a href="chemistry.html"><span data-icon="flask"></span>Chemie</a></li>
+      <li><a href="ops.html"><span data-icon="grid"></span>Tools</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

@@ -1,2 +1,206 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>market watch | h4nn3sul</title><link rel="stylesheet" href="style.css"></head><body><div class="shell"><aside class="side"><a class="brand" href="index.html"><span class="sigil">h</span><span>h4nn3sul<small>personal intelligence</small></span></a><div class="navlabel">workspace</div><a class="nav" href="index.html"><i>◈</i> overview</a><a class="nav" href="news.html"><i>◉</i> news desk</a><a class="nav active" href="markets.html"><i>⌁</i> markets</a><a class="nav" href="math.html"><i>∑</i> math lab</a><a class="nav" href="chemistry.html"><i>⚗</i> chemistry lab</a><a class="nav" href="ops.html"><i>⌘</i> personal ops</a><div class="sidefoot"><span class="pulse"></span> systems ready<br><small>hannes scherthan</small></div></aside><main class="main"><header class="top"><span>02 / market intelligence</span><a href="index.html">← command center</a></header><div class="content"><div class="pagehead"><div class="tag">MARKET WATCH / LIVE EMBEDS</div><h1>Markets, in one view.</h1><p>Interactive charts powered by TradingView. Choose a market and adjust the chart range. Data availability and delays depend on the exchange.</p></div><div class="panel"><div class="row"><div><div class="tag">ASSET</div><select id="asset" class="input"><option value="BITSTAMP:BTCUSD">bitcoin · btc/usd</option><option value="BITSTAMP:ETHUSD">ethereum · eth/usd</option><option value="CMCMARKETS:GOLD">gold</option><option value="CRYPTOCAP:TOTAL">total crypto market cap</option><option value="FOREXCOM:SPXUSD">s&amp;p 500</option><option value="FOREXCOM:DJI">dow jones</option><option value="INDEX:DEU40">dax</option><option value="AMEX:URTH">msci world proxy · urth etf</option></select></div><div><div class="tag">RANGE</div><select id="range" class="input"><option value="1D">1 day</option><option value="5D">1 week</option><option value="1M">1 month</option><option value="12M" selected>1 year</option><option value="60M">5 years</option><option value="ALL">maximum available</option></select></div></div><div class="chartbox" style="margin-top:12px"><iframe id="chart" title="TradingView price chart" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe></div><p class="smallnote">Chart supplied by TradingView. Some symbols or historical ranges may be unavailable or delayed depending on the data source.</p></div><div class="row"><div class="panel"><div class="tag">CRYPTO SENTIMENT / DAILY</div><h2 style="margin-top:9px">Fear &amp; Greed Index</h2><div id="fear" class="output">Loading sentiment data…</div><p id="fearChecked" class="smallnote">Connecting to Alternative.me…</p><button class="btn" id="refreshFear">REFRESH NOW</button> <a class="chip" href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noreferrer">VIEW INDEX HISTORY ↗</a></div><div class="panel"><div class="tag">MARKET OVERVIEW</div><h2 style="margin-top:9px">More markets</h2><p>For broader screeners, watchlists and symbol-specific news.</p><div class="chips"><a class="chip" href="https://www.tradingview.com/markets/" target="_blank" rel="noreferrer">TRADINGVIEW ↗</a><a class="chip" href="https://coinmarketcap.com/" target="_blank" rel="noreferrer">COINMARKETCAP ↗</a><a class="chip" href="https://www.justetf.com/en/etf-profile.html?isin=IE00B6R52259" target="_blank" rel="noreferrer">MSCI WORLD ETF ↗</a></div><p class="smallnote">URTH is an ETF proxy tracking a global equity index; it is not the MSCI World index itself.</p></div></div><footer>H4NN3SUL <span>MARKET WATCH · DATA BY THIRD PARTIES</span></footer></div></main></div><script>const chart=document.querySelector('#chart');function draw(){let s=document.querySelector('#asset').value,r=document.querySelector('#range').value;chart.src='https://www.tradingview.com/widgetembed/?symbol='+encodeURIComponent(s)+'&interval=D&range='+r+'&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%23090c12&theme=dark&style=3&timezone=Europe%2FBerlin&withdateranges=1&hideideas=1&locale=en'}document.querySelectorAll('#asset,#range').forEach(x=>x.onchange=draw);draw();async function refreshFear(){let box=document.querySelector('#fear'),stamp=document.querySelector('#fearChecked');box.textContent='Checking latest daily value…';try{let r=await fetch('https://api.alternative.me/fng/?limit=1&_='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();let j=await r.json(),x=j.data[0],date=new Date(Number(x.timestamp)*1000);box.textContent=x.value+' / 100 · '+x.value_classification+'\nsource data date: '+date.toLocaleString('en-GB');stamp.textContent='Last checked: '+new Date().toLocaleTimeString('en-GB')+' · source: Alternative.me'}catch{box.textContent='Could not load latest value. Open Alternative.me directly.';stamp.textContent='Connection failed · '+new Date().toLocaleTimeString('en-GB')}}document.querySelector('#refreshFear').onclick=refreshFear;refreshFear();setInterval(refreshFear,600000);</script></body></html>
+<!doctype html>
+<html lang="de" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Märkte — Charts, Watchlist &amp; Sentiment | h4nn3sul</title>
+  <meta name="description" content="Interaktive TradingView-Charts, Krypto-Watchlist mit Live-Kursen von CoinGecko und der Fear-&-Greed-Index auf einen Blick.">
+  <meta name="author" content="Hannes Scherthan">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://h4nn3sul.github.io/web-h4nn3sul/markets.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="h4nn3sul">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Märkte — Charts, Watchlist &amp; Sentiment | h4nn3sul">
+  <meta property="og:description" content="Charts, Krypto-Watchlist und Marktstimmung in einer ruhigen Übersicht.">
+  <meta property="og:url" content="https://h4nn3sul.github.io/web-h4nn3sul/markets.html">
+  <meta property="og:image" content="https://h4nn3sul.github.io/web-h4nn3sul/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { try { var s = JSON.parse(localStorage.getItem('hs:settings') || '{}') || {}; var t = s.theme || 'system'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; document.documentElement.dataset.accent = s.accent || 'ember'; if (s.motion === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+  </script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/markets.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="h4nn3sul – Startseite">
+        <span class="sigil" aria-hidden="true">h</span>
+        <span>h4nn3sul<small>persönlicher Schreibtisch</small></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html"><span data-icon="home"></span><span>Start</span></a>
+        <a href="news.html"><span data-icon="news"></span><span>Nachrichten</span></a>
+        <a href="markets.html" aria-current="page"><span data-icon="chart"></span><span>Märkte</span></a>
+        <a href="math.html"><span data-icon="sigma"></span><span>Mathe</span></a>
+        <a href="chemistry.html"><span data-icon="flask"></span><span>Chemie</span></a>
+        <a href="ops.html"><span data-icon="grid"></span><span>Tools</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn--sm header__search" type="button" data-palette-open aria-label="Befehlspalette öffnen (Strg + K)">
+          <span data-icon="search"></span><span class="btn__label">Suchen</span><kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn icon-btn--ghost" type="button" data-theme-toggle aria-label="Zu dunklem Design wechseln">
+          <span data-icon="moon" data-theme-icon="moon"></span>
+          <span data-icon="sun" data-theme-icon="sun"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="eyebrow"><span class="dot dot--accent"></span>02 — Märkte &amp; Stimmung</p>
+        <h1 class="display">Märkte,<br><em>auf einen Blick.</em></h1>
+        <p class="lede">Ein ruhiger Blick auf Kurse, Krypto und die allgemeine Marktstimmung. Charts lädst du bewusst per Klick – so bleibt die Seite schnell und du entscheidest, welche Daten geladen werden.</p>
+      </header>
+
+      <div class="market-layout">
+        <!-- Chart -->
+        <section class="card" aria-labelledby="chart-title">
+          <div class="chart-toolbar">
+            <div>
+              <p class="eyebrow">TradingView · Chart</p>
+              <h2 class="card__title" id="chart-title">Kursverlauf</h2>
+            </div>
+            <div class="asset-select">
+              <label class="visually-hidden" for="chartSymbol">Asset wählen</label>
+              <select class="select input--sm" id="chartSymbol" style="width:auto;max-width:100%">
+                <option value="BITSTAMP:BTCUSD">Bitcoin · BTC/USD</option>
+                <option value="BITSTAMP:ETHUSD">Ethereum · ETH/USD</option>
+                <option value="OANDA:XAUUSD">Gold · XAU/USD</option>
+                <option value="CRYPTOCAP:TOTAL">Krypto-Marktkapitalisierung gesamt</option>
+                <option value="FOREXCOM:SPXUSD">S&amp;P 500</option>
+                <option value="FOREXCOM:DJI">Dow Jones</option>
+                <option value="INDEX:DEU40">DAX</option>
+                <option value="AMEX:URTH">MSCI World Proxy · URTH ETF</option>
+                <option value="FX:EURUSD">Euro / US-Dollar</option>
+              </select>
+              <a class="btn btn--sm" id="chartExternal" href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" aria-label="Auf TradingView öffnen"><span data-icon="arrowUpRight"></span><span class="hide-sm">TradingView</span></a>
+            </div>
+          </div>
+          <div class="range-pills" id="chartRange" role="group" aria-label="Zeitraum wählen">
+            <button type="button" data-range="1D" aria-pressed="false">1 T</button>
+            <button type="button" data-range="5D" aria-pressed="false">5 T</button>
+            <button type="button" data-range="1M" aria-pressed="false">1 M</button>
+            <button type="button" data-range="3M" aria-pressed="false">3 M</button>
+            <button type="button" data-range="12M" aria-pressed="true">1 J</button>
+            <button type="button" data-range="60M" aria-pressed="false">5 J</button>
+            <button type="button" data-range="ALL" aria-pressed="false">Max</button>
+          </div>
+          <div class="chart-shell" id="chartShell" style="margin-top:.8rem">
+            <div class="chart-placeholder" id="chartPlaceholder">
+              <span data-icon="chart"></span>
+              <strong id="chartPlaceholderTitle">Chart von TradingView laden</strong>
+              <span id="chartPlaceholderText">Bitcoin · BTC/USD · 1 Jahr. Der Chart wird erst auf Klick geladen.</span>
+              <button class="btn btn--primary" type="button" id="chartLoad"><span data-icon="play"></span>Chart laden</button>
+            </div>
+            <iframe id="chartFrame" title="TradingView Kurschart" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer" hidden></iframe>
+            <div class="chart-overlay" id="chartLoading" hidden><span class="spinner"></span><span>Chart wird geladen …</span></div>
+          </div>
+          <p class="hint" style="margin-top:.7rem">Daten liefert TradingView; manche Symbole und Zeiträume sind verzögert oder eingeschränkt. <button class="link link-quiet" type="button" id="chartUnload" hidden style="background:none;border:0;border-bottom:1px solid;cursor:pointer;font:inherit">Chart entladen</button></p>
+        </section>
+
+        <div class="stack">
+          <!-- Fear & Greed -->
+          <section class="card" aria-labelledby="fng-title">
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Sentiment · täglich</p>
+                <h2 class="card__title" id="fng-title">Fear &amp; Greed Index</h2>
+              </div>
+              <button class="icon-btn icon-btn--ghost icon-btn--sm" type="button" id="fngRefresh" aria-label="Sentiment aktualisieren" title="Aktualisieren"><span data-icon="refresh"></span></button>
+            </div>
+            <div id="fngBody" aria-live="polite"></div>
+            <div class="card__foot">
+              <span id="fngUpdated">Wird geladen …</span>
+              <a class="link" href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Verlauf ansehen</a>
+            </div>
+          </section>
+
+          <!-- Market links -->
+          <section class="card" aria-labelledby="more-title">
+            <div class="card__head">
+              <div>
+                <p class="eyebrow">Weiterstöbern</p>
+                <h2 class="card__title" id="more-title">Mehr Märkte</h2>
+              </div>
+            </div>
+            <div class="chip-group">
+              <a class="chip" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">TradingView <span data-icon="arrowUpRight"></span></a>
+              <a class="chip" href="https://coinmarketcap.com/" target="_blank" rel="noopener noreferrer">CoinMarketCap <span data-icon="arrowUpRight"></span></a>
+              <a class="chip" href="https://www.justetf.com/de/etf-profile.html?isin=IE00B6R52259" target="_blank" rel="noopener noreferrer">MSCI World ETF <span data-icon="arrowUpRight"></span></a>
+              <a class="chip" href="https://www.finanzieren.net/" target="_blank" rel="noopener noreferrer" hidden> </a>
+            </div>
+            <p class="hint" style="margin-top:.8rem">URTH ist ein ETF-Proxy auf einen globalen Aktienindex und nicht der MSCI World selbst. Keine Anlageberatung.</p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Watchlist -->
+      <section class="section" aria-labelledby="watchlist-title">
+        <div class="card">
+          <div class="card__head" style="flex-wrap:wrap">
+            <div>
+              <p class="eyebrow">Live · CoinGecko</p>
+              <h2 class="card__title" id="watchlist-title">Krypto-Watchlist</h2>
+              <p class="card__sub" id="coinStatus" aria-live="polite">Kurse werden geladen …</p>
+            </div>
+            <div class="cluster">
+              <div class="segmented" role="group" aria-label="Währung wählen">
+                <button type="button" data-cur="eur" aria-pressed="true">EUR €</button>
+                <button type="button" data-cur="usd" aria-pressed="false">USD $</button>
+              </div>
+              <button class="btn btn--sm" type="button" id="coinRefresh"><span data-icon="refresh"></span>Aktualisieren</button>
+            </div>
+          </div>
+          <div class="market-table-wrap">
+            <table class="market-table">
+              <thead>
+                <tr><th scope="col">#</th><th scope="col">Coin</th><th scope="col" class="num">Kurs</th><th scope="col" class="num">24 h</th><th scope="col" class="num">Marktkapitalisierung</th></tr>
+              </thead>
+              <tbody id="coinBody"></tbody>
+            </table>
+          </div>
+          <div id="coinError" hidden></div>
+          <p class="hint" style="margin-top:.8rem">Kurse stammen von CoinGecko (kostenlose API, ca. 5 Minuten Cache) und können sich verzögern. Nur zur Information, keine Anlageberatung.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Hannes Scherthan <span class="dot"></span> <span class="mono">h4nn3sul</span></span>
+      <div class="footer-links">
+        <button class="btn btn--ghost btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Tastenkürzel</button>
+        <a href="https://github.com/H4nn3sUL/web-h4nn3sul" target="_blank" rel="noopener">GitHub <span data-icon="arrowUpRight"></span></a>
+        <span class="badge">Daten von Drittanbietern</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Schnellnavigation">
+    <ul>
+      <li><a href="index.html"><span data-icon="home"></span>Start</a></li>
+      <li><a href="news.html"><span data-icon="news"></span>News</a></li>
+      <li><a href="markets.html" aria-current="page"><span data-icon="chart"></span>Märkte</a></li>
+      <li><a href="math.html"><span data-icon="sigma"></span>Mathe</a></li>
+      <li><a href="chemistry.html"><span data-icon="flask"></span>Chemie</a></li>
+      <li><a href="ops.html"><span data-icon="grid"></span>Tools</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

@@ -1,78 +1,275 @@
 <!doctype html>
-<html lang="en">
+<html lang="de" data-accent="ember">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="A personal corner of the internet by Hannes Scherthan.">
-  <title>h4nn3sul — personal space</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="home.js" defer></script>
+  <title>h4nn3sul — Persönlicher Schreibtisch</title>
+  <meta name="description" content="Der persönliche Schreibtisch von Hannes Scherthan: Nachrichten-Briefings, Märkte, Mathe- und Chemie-Labor, Aufgaben, Fokus-Timer, Wetter und mehr. Schnell, lokal zuerst, ohne Tracking.">
+  <meta name="author" content="Hannes Scherthan">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://h4nn3sul.github.io/web-h4nn3sul/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="h4nn3sul">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="h4nn3sul — Persönlicher Schreibtisch">
+  <meta property="og:description" content="Nachrichten, Märkte, Lernen und Alltag – an einem schnellen, ruhigen Ort.">
+  <meta property="og:url" content="https://h4nn3sul.github.io/web-h4nn3sul/">
+  <meta property="og:image" content="https://h4nn3sul.github.io/web-h4nn3sul/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="h4nn3sul — Persönlicher Schreibtisch">
+  <meta name="twitter:description" content="Nachrichten, Märkte, Lernen und Alltag – an einem schnellen, ruhigen Ort.">
+  <meta name="twitter:image" content="https://h4nn3sul.github.io/web-h4nn3sul/assets/img/og-image.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { try { var s = JSON.parse(localStorage.getItem('hs:settings') || '{}') || {}; var t = s.theme || 'system'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; document.documentElement.dataset.accent = s.accent || 'ember'; if (s.motion === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+  </script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"h4nn3sul","url":"https://h4nn3sul.github.io/web-h4nn3sul/","inLanguage":"de-DE","author":{"@type":"Person","name":"Hannes Scherthan"},"description":"Persönlicher Schreibtisch mit Nachrichten-Briefings, Märkten, Mathe-, Chemie- und Alltagstools."}
+  </script>
 </head>
-<body class="home-page">
-  <header class="home-topline">
-    <a class="home-mark" href="index.html">h4nn3sul</a>
-    <div class="weather-inline"><span class="status-dot"></span><span id="weatherLine">a little corner of the internet</span></div>
-    <time id="liveClock" aria-label="Local time"></time>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="h4nn3sul – Startseite">
+        <span class="sigil" aria-hidden="true">h</span>
+        <span>h4nn3sul<small>persönlicher Schreibtisch</small></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html" data-nav="home" aria-current="page"><span data-icon="home"></span><span>Start</span></a>
+        <a href="news.html" data-nav="news"><span data-icon="news"></span><span>Nachrichten</span></a>
+        <a href="markets.html" data-nav="markets"><span data-icon="chart"></span><span>Märkte</span></a>
+        <a href="math.html" data-nav="math"><span data-icon="sigma"></span><span>Mathe</span></a>
+        <a href="chemistry.html" data-nav="chemistry"><span data-icon="flask"></span><span>Chemie</span></a>
+        <a href="ops.html" data-nav="ops"><span data-icon="grid"></span><span>Tools</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn--sm header__search" type="button" data-palette-open aria-label="Befehlspalette öffnen (Strg + K)">
+          <span data-icon="search"></span><span class="btn__label">Suchen</span><kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn icon-btn--ghost" type="button" data-theme-toggle aria-label="Zu dunklem Design wechseln">
+          <span data-icon="moon" data-theme-icon="moon"></span>
+          <span data-icon="sun" data-theme-icon="sun"></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main class="home-content">
-    <section class="greeting" aria-labelledby="greeting-title">
-      <p class="eyebrow" id="todayLine">personal space / landau</p>
-      <h1 id="greeting-title">good to see you,<br><em>hannes.</em></h1>
-      <p class="intro-line"><span class="status-dot"></span> a place for ideas, learning &amp; everyday things</p>
-      <form class="command-form" id="commandForm" role="search">
-        <label class="visually-hidden" for="commandInput">Search or jump to a tool</label>
-        <input id="commandInput" type="search" placeholder="ask or find something…  ⌘k" autocomplete="off">
-        <button aria-label="Search" type="submit">↗</button>
-      </form>
-    </section>
-
-    <section class="rhythm-section" aria-labelledby="rhythm-title">
-      <div class="section-heading"><h2 id="rhythm-title">now / focus &amp; rhythm</h2><span id="focusMessage">make a little room to think</span></div>
-      <div class="rhythm-grid">
-        <div class="focus-block">
-          <p class="eyebrow">timer // focus</p>
-          <div class="timer-line"><output id="timerReadout" aria-live="polite">25:00</output><div class="timer-actions"><button id="timerToggle" class="text-action">start</button><button id="timerReset" class="text-action">reset</button></div></div>
-          <div class="timer-presets" aria-label="Timer length"><button data-minutes="25" aria-pressed="true">25m</button><button data-minutes="50" aria-pressed="false">50m</button><button data-minutes="5" aria-pressed="false">5m break</button></div>
+  <main id="main" class="page">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="eyebrow" id="hero-date"><span class="dot dot--pulse"></span><span id="hero-date-text">Heute</span></p>
+        <h1 class="display hero__title" id="hero-title">Guten Tag,<br><em>Hannes.</em></h1>
+        <p class="lede hero__lede">Dein persönlicher Schreibtisch für Nachrichten, Märkte, Lernen und Alltag. Schnell, ruhig, ohne Ablenkung – und deine Daten bleiben bei dir.</p>
+        <button class="cmd-bar" type="button" data-palette-open aria-label="Befehlspalette öffnen">
+          <span data-icon="search"></span>
+          <span class="cmd-bar__text">Wohin möchtest du? Tools, Rechner, Aktionen …</span>
+          <kbd>Ctrl K</kbd>
+          <span class="cmd-bar__go">Öffnen</span>
+        </button>
+        <div class="hero__quick cluster">
+          <button class="chip" type="button" data-quick="task"><span data-icon="plus"></span>Neue Aufgabe</button>
+          <button class="chip" type="button" data-quick="focus"><span data-icon="timer"></span>Fokus starten</button>
+          <a class="chip" href="ops.html#notizen"><span data-icon="note"></span>Notiz öffnen</a>
+          <a class="chip" href="ops.html#wetter"><span data-icon="cloud"></span>Wetter</a>
         </div>
-        <div class="sound-block">
-          <div class="sound-title"><p class="eyebrow">now playing // room tone</p><button id="soundToggle" class="play-button" aria-label="Play ambient sound" aria-pressed="false">▶</button></div>
-          <button id="soundWave" class="wave-button" aria-label="Toggle ambient sound"><svg viewBox="0 0 480 48" role="img" aria-label="A soft ambient waveform"><path d="M0 25 C22 25 22 17 44 17 S66 32 88 32 110 20 132 20 154 27 176 27 198 18 220 18 242 30 264 30 286 21 308 21 330 27 352 27 374 17 396 17 418 31 440 31 462 23 480 23"/></svg></button>
-          <div class="sound-foot"><span id="soundState">soft noise // off</span><span>local audio · no stream</span></div>
-        </div>
+      </div>
+      <div class="today-bar" aria-live="off">
+        <span><span data-icon="clock"></span><span id="hero-clock" class="tabular">--:--</span> Uhr<span class="faint" id="hero-place"></span></span>
+        <span><span data-icon="cloud"></span><span id="hero-wx">Wetter wird geladen …</span></span>
+        <span><span class="dot"></span>lokal zuerst · kein Konto nötig</span>
       </div>
     </section>
 
-    <section class="modules-section" aria-labelledby="modules-title">
-      <div class="section-heading"><h2 id="modules-title">the workspace</h2><span>little tools for curious days</span></div>
-      <nav class="module-list" aria-label="Personal tools">
-        <a class="module-link" href="news.html"><span class="module-number">01</span><span class="module-copy"><strong>news desk</strong><small>briefings, trusted sources &amp; context</small></span><span class="module-glyph">↗</span></a>
-        <a class="module-link" href="markets.html"><span class="module-number">02</span><span class="module-copy"><strong>market watch</strong><small>markets, charts &amp; daily sentiment</small></span><span class="module-glyph">⌁</span></a>
-        <a class="module-link" href="math.html"><span class="module-number">03</span><span class="module-copy"><strong>math lab</strong><small>functions, graphs &amp; worked explorations</small></span><span class="module-glyph">∫</span></a>
-        <a class="module-link" href="chemistry.html"><span class="module-number">04</span><span class="module-copy"><strong>chemistry lab</strong><small>reactions, quantities &amp; learning notes</small></span><span class="module-glyph">⌬</span></a>
-        <a class="module-link" href="ops.html"><span class="module-number">05</span><span class="module-copy"><strong>notes &amp; everyday</strong><small>tasks, study cards, utilities &amp; backups</small></span><span class="module-glyph">↗</span></a>
-      </nav>
-    </section>
+    <div class="container stack-lg">
+      <section class="bento" aria-label="Dein Tag auf einen Blick">
+        <!-- Fokus -->
+        <article class="card col-5 reveal" aria-labelledby="focus-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">Fokus</p>
+              <h2 class="card__title" id="focus-title">Tief arbeiten</h2>
+            </div>
+            <a class="icon-btn icon-btn--ghost icon-btn--sm" href="ops.html#fokus" aria-label="Fokus-Timer in den Tools öffnen" title="In den Tools öffnen"><span data-icon="arrowUpRight"></span></a>
+          </div>
+          <div class="timer-display">
+            <div class="timer-ring" role="timer" aria-label="Verbleibende Fokuszeit">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="timer-ring__track" cx="60" cy="60" r="52"></circle>
+                <circle class="timer-ring__bar" id="homeTimerBar" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="timer-ring__center">
+                <span class="timer-ring__time" id="homeTimerTime">25:00</span>
+                <span class="timer-ring__mode" id="homeTimerMode">Fokus</span>
+              </div>
+            </div>
+            <div class="timer-side">
+              <p class="timer-side__status" id="homeTimerStatus" aria-live="polite">Bereit, wenn du es bist.</p>
+              <div class="cluster">
+                <button class="btn btn--primary" type="button" id="homeTimerToggle"><span data-icon="play"></span><span>Start</span></button>
+                <button class="btn btn--ghost" type="button" id="homeTimerReset" aria-label="Timer zurücksetzen"><span data-icon="rotate"></span>Zurücksetzen</button>
+              </div>
+              <div class="chip-group" role="group" aria-label="Timerlänge wählen">
+                <button class="chip" type="button" data-preset="25" aria-pressed="true">25 min</button>
+                <button class="chip" type="button" data-preset="50" aria-pressed="false">50 min</button>
+                <button class="chip" type="button" data-preset="5" data-mode="break" aria-pressed="false">5 min Pause</button>
+              </div>
+              <p class="hint" id="homeFocusToday">Heute: 0 min Fokus.</p>
+            </div>
+          </div>
+        </article>
 
-    <section class="daily-section" aria-labelledby="daily-title">
-      <div class="section-heading"><h2 id="daily-title">a few things for today</h2><span id="taskCount">a small list, just for you</span></div>
-      <form id="taskForm" class="task-form"><label class="visually-hidden" for="taskInput">Add a task</label><input id="taskInput" maxlength="120" placeholder="something on your mind?" autocomplete="off"><button type="submit">add <span>+</span></button></form>
-      <ul id="taskList" class="task-list" aria-live="polite"></ul>
-      <label class="eyebrow note-label" for="quickNote">scratchpad // saved on this device</label>
-      <textarea id="quickNote" class="quick-note" rows="2" maxlength="3000" placeholder="a thought worth keeping…"></textarea>
-      <span id="noteStatus" class="note-status" aria-live="polite">your note stays in this browser</span>
-    </section>
+        <!-- Klang -->
+        <article class="card col-7 reveal" aria-labelledby="sound-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">Klangraum</p>
+              <h2 class="card__title" id="sound-title">Ruhiger Hintergrund</h2>
+            </div>
+            <span class="badge" id="soundBadge">aus</span>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="waveCanvas" width="900" height="144" aria-hidden="true"></canvas>
+          </div>
+          <div class="sound-controls">
+            <button class="play-btn" type="button" id="soundToggle" aria-label="Hintergrundgeräusch abspielen" aria-pressed="false"><span data-icon="play"></span></button>
+            <div class="chip-group" role="group" aria-label="Klangfarbe">
+              <button class="chip" type="button" data-noise="pink" aria-pressed="true">Rosa</button>
+              <button class="chip" type="button" data-noise="brown" aria-pressed="false">Braun</button>
+              <button class="chip" type="button" data-noise="rain" aria-pressed="false">Regen</button>
+            </div>
+            <div class="volume-wrap">
+              <span data-icon="volume"></span>
+              <label class="visually-hidden" for="soundVolume">Lautstärke</label>
+              <input class="range" id="soundVolume" type="range" min="0" max="100" value="45">
+            </div>
+          </div>
+          <p class="hint" style="margin-top:.6rem">Wird vollständig in deinem Browser erzeugt – kein Stream, kein Download.</p>
+        </article>
+
+        <!-- Aufgaben -->
+        <article class="card col-7 reveal" aria-labelledby="tasks-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">Aufgaben</p>
+              <h2 class="card__title" id="tasks-title">Was heute ansteht</h2>
+            </div>
+            <a class="chip" href="ops.html#aufgaben">Alle Aufgaben <span data-icon="arrowRight"></span></a>
+          </div>
+          <form class="inline-form" id="homeTaskForm" autocomplete="off">
+            <label class="visually-hidden" for="homeTaskInput">Neue Aufgabe</label>
+            <input class="input" id="homeTaskInput" type="text" maxlength="160" placeholder="Aufgabe hinzufügen und Enter drücken …">
+            <button class="btn btn--primary" type="submit"><span data-icon="plus"></span>Hinzufügen</button>
+          </form>
+          <ul class="mini-list" id="homeTaskList" style="margin-top:.5rem"></ul>
+        </article>
+
+        <!-- Notiz -->
+        <article class="card col-5 reveal" aria-labelledby="note-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">Notizblock</p>
+              <h2 class="card__title" id="note-title">Gedanken festhalten</h2>
+            </div>
+            <a class="icon-btn icon-btn--ghost icon-btn--sm" href="ops.html#notizen" aria-label="Notizen in den Tools öffnen" title="In den Tools öffnen"><span data-icon="arrowUpRight"></span></a>
+          </div>
+          <label class="visually-hidden" for="homeNote">Schnellnotiz</label>
+          <textarea class="home-note" id="homeNote" rows="5" maxlength="20000" placeholder="Ein Gedanke, eine Idee, etwas zum Nachschlagen …"></textarea>
+          <div class="card__foot" style="margin-top:.5rem;padding-top:.6rem">
+            <span id="homeNoteStatus" aria-live="polite">Wird lokal gespeichert</span>
+            <span class="mono" id="homeNoteCount">0 Zeichen</span>
+          </div>
+        </article>
+
+        <!-- Weltzeit -->
+        <article class="card col-12 reveal" aria-labelledby="clocks-title">
+          <div class="card__head" style="margin-bottom:.9rem">
+            <div>
+              <p class="eyebrow">Weltzeit</p>
+              <h2 class="card__title" id="clocks-title">Wie spät es anderswo ist</h2>
+            </div>
+            <a class="chip" href="ops.html#wetter">Uhren verwalten <span data-icon="arrowRight"></span></a>
+          </div>
+          <div class="mini-clocks" id="homeClocks" aria-live="off"></div>
+        </article>
+      </section>
+
+      <section class="section" aria-labelledby="modules-title">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Werkzeuge</p>
+            <h2 id="modules-title">Alles an einem Ort.</h2>
+          </div>
+          <button class="btn btn--ghost" type="button" data-palette-open><span data-icon="command"></span>Alle Befehle</button>
+        </div>
+        <div class="module-grid">
+          <a class="card card--interactive module-card reveal" href="news.html">
+            <div class="module-card__top"><span class="module-card__icon"><span data-icon="news"></span></span><span class="module-card__num">01</span></div>
+            <h3 class="module-card__title">Nachrichten</h3>
+            <p class="module-card__desc">Briefing-Prompts bauen, kuratierte Quellen filtern und in Sekunden auf dem neuesten Stand sein.</p>
+            <div class="module-card__meta"><span>Briefing-Studio · 24 Quellen</span><span class="module-card__arrow"><span data-icon="arrowUpRight"></span></span></div>
+          </a>
+          <a class="card card--interactive module-card reveal" href="markets.html">
+            <div class="module-card__top"><span class="module-card__icon"><span data-icon="chart"></span></span><span class="module-card__num">02</span></div>
+            <h3 class="module-card__title">Märkte</h3>
+            <p class="module-card__desc">Interaktive Charts, Krypto-Watchlist mit Live-Kursen und der Fear-&-Greed-Index auf einen Blick.</p>
+            <div class="module-card__meta"><span>Charts · Watchlist · Sentiment</span><span class="module-card__arrow"><span data-icon="arrowUpRight"></span></span></div>
+          </a>
+          <a class="card card--interactive module-card reveal" href="math.html">
+            <div class="module-card__top"><span class="module-card__icon"><span data-icon="sigma"></span></span><span class="module-card__num">03</span></div>
+            <h3 class="module-card__title">Mathe-Labor</h3>
+            <p class="module-card__desc">Funktionen plotten, symbolisch ableiten und integrieren, Gleichungen lösen, Vektoren und Statistik berechnen.</p>
+            <div class="module-card__meta"><span>10 Werkzeuge · Live-Ergebnisse</span><span class="module-card__arrow"><span data-icon="arrowUpRight"></span></span></div>
+          </a>
+          <a class="card card--interactive module-card reveal" href="chemistry.html">
+            <div class="module-card__top"><span class="module-card__icon"><span data-icon="flask"></span></span><span class="module-card__num">04</span></div>
+            <h3 class="module-card__title">Chemie-Labor</h3>
+            <p class="module-card__desc">Stöchiometrie, Molmasse, Reaktionsgleichungen ausgleichen, pH, Gasgesetz und ein interaktives Periodensystem.</p>
+            <div class="module-card__meta"><span>8 Werkzeuge · 118 Elemente</span><span class="module-card__arrow"><span data-icon="arrowUpRight"></span></span></div>
+          </a>
+          <a class="card card--interactive module-card reveal" href="ops.html">
+            <div class="module-card__top"><span class="module-card__icon"><span data-icon="grid"></span></span><span class="module-card__num">05</span></div>
+            <h3 class="module-card__title">Alltag &amp; Tools</h3>
+            <p class="module-card__desc">Aufgaben, Lernkarten, Gewohnheiten, Wetter, Weltuhren, Countdowns, Rechner, Textanalyse und Backup.</p>
+            <div class="module-card__meta"><span>Persönlicher Arbeitsbereich</span><span class="module-card__arrow"><span data-icon="arrowUpRight"></span></span></div>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="home-footer"><span>h4nn3sul.github.io</span><span>v2.0 // personal website</span><span>human-made · 2026</span></footer>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Hannes Scherthan <span class="dot"></span> <span class="mono">h4nn3sul</span></span>
+      <div class="footer-links">
+        <button class="btn btn--ghost btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Tastenkürzel</button>
+        <a href="https://github.com/H4nn3sUL/web-h4nn3sul" target="_blank" rel="noopener">GitHub <span data-icon="arrowUpRight"></span></a>
+        <span class="badge">lokal zuerst</span>
+      </div>
+    </div>
+  </footer>
 
-  <dialog id="searchDialog" class="search-dialog" aria-labelledby="searchTitle">
-    <div class="search-shell"><h2 id="searchTitle" class="visually-hidden">Find a tool</h2><label class="visually-hidden" for="searchInput">Search tools</label><input id="searchInput" type="search" placeholder="where would you like to go?" autocomplete="off"><button id="closeSearch" class="close-search" type="button" aria-label="Close search">esc</button></div>
-    <div id="searchResults" class="search-results"></div><p class="search-hint">type to filter · enter to open · esc to close</p>
-  </dialog>
+  <nav class="mobile-nav" aria-label="Schnellnavigation">
+    <ul>
+      <li><a href="index.html" aria-current="page"><span data-icon="home"></span>Start</a></li>
+      <li><a href="news.html"><span data-icon="news"></span>News</a></li>
+      <li><a href="markets.html"><span data-icon="chart"></span>Märkte</a></li>
+      <li><a href="math.html"><span data-icon="sigma"></span>Mathe</a></li>
+      <li><a href="chemistry.html"><span data-icon="flask"></span>Chemie</a></li>
+      <li><a href="ops.html"><span data-icon="grid"></span>Tools</a></li>
+    </ul>
+  </nav>
 </body>
 </html>

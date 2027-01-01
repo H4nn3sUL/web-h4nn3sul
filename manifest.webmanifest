@@ -1,0 +1,27 @@
+{
+  "name": "h4nn3sul – Persönlicher Schreibtisch",
+  "short_name": "h4nn3sul",
+  "description": "Nachrichten, Märkte, Mathe-Labor, Chemie-Labor und Werkzeuge für den Alltag – schnell, ruhig und lokal im Browser gespeichert.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#f4f0e7",
+  "theme_color": "#f4f0e7",
+  "categories": ["productivity", "education", "utilities"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Aufgaben & Fokus", "short_name": "Tools", "url": "./ops.html#aufgaben", "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mathe-Labor", "short_name": "Mathe", "url": "./math.html", "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Chemie-Labor", "short_name": "Chemie", "url": "./chemistry.html", "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Märkte", "short_name": "Märkte", "url": "./markets.html", "icons": [{ "src": "assets/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

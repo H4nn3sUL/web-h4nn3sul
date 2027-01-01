@@ -1,0 +1,133 @@
+/* h4nn3sul · elements.js — 118 elements (German names, standard atomic weights, categories, grid position)
+   Format: Z|Symbol|Name|Masse|Kategorie|Gruppe|Periode  (Gruppe 0 = Lanthanide/Actinide, eigene Reihe) */
+(() => {
+  'use strict';
+  const RAW = `
+1|H|Wasserstoff|1.008|nonmetal|1|1
+2|He|Helium|4.0026|noble|18|1
+3|Li|Lithium|6.94|alkali|1|2
+4|Be|Beryllium|9.0122|alkaline|2|2
+5|B|Bor|10.81|metalloid|13|2
+6|C|Kohlenstoff|12.011|nonmetal|14|2
+7|N|Stickstoff|14.007|nonmetal|15|2
+8|O|Sauerstoff|15.999|nonmetal|16|2
+9|F|Fluor|18.998|halogen|17|2
+10|Ne|Neon|20.180|noble|18|2
+11|Na|Natrium|22.990|alkali|1|3
+12|Mg|Magnesium|24.305|alkaline|2|3
+13|Al|Aluminium|26.982|post-transition|13|3
+14|Si|Silicium|28.085|metalloid|14|3
+15|P|Phosphor|30.974|nonmetal|15|3
+16|S|Schwefel|32.06|nonmetal|16|3
+17|Cl|Chlor|35.45|halogen|17|3
+18|Ar|Argon|39.948|noble|18|3
+19|K|Kalium|39.098|alkali|1|4
+20|Ca|Calcium|40.078|alkaline|2|4
+21|Sc|Scandium|44.956|transition|3|4
+22|Ti|Titan|47.867|transition|4|4
+23|V|Vanadium|50.942|transition|5|4
+24|Cr|Chrom|51.996|transition|6|4
+25|Mn|Mangan|54.938|transition|7|4
+26|Fe|Eisen|55.845|transition|8|4
+27|Co|Cobalt|58.933|transition|9|4
+28|Ni|Nickel|58.693|transition|10|4
+29|Cu|Kupfer|63.546|transition|11|4
+30|Zn|Zink|65.38|transition|12|4
+31|Ga|Gallium|69.723|post-transition|13|4
+32|Ge|Germanium|72.630|metalloid|14|4
+33|As|Arsen|74.922|metalloid|15|4
+34|Se|Selen|78.971|nonmetal|16|4
+35|Br|Brom|79.904|halogen|17|4
+36|Kr|Krypton|83.798|noble|18|4
+37|Rb|Rubidium|85.468|alkali|1|5
+38|Sr|Strontium|87.62|alkaline|2|5
+39|Y|Yttrium|88.906|transition|3|5
+40|Zr|Zirconium|91.224|transition|4|5
+41|Nb|Niob|92.906|transition|5|5
+42|Mo|Molybdän|95.95|transition|6|5
+43|Tc|Technetium|98|transition|7|5
+44|Ru|Ruthenium|101.07|transition|8|5
+45|Rh|Rhodium|102.91|transition|9|5
+46|Pd|Palladium|106.42|transition|10|5
+47|Ag|Silber|107.87|transition|11|5
+48|Cd|Cadmium|112.41|transition|12|5
+49|In|Indium|114.82|post-transition|13|5
+50|Sn|Zinn|118.71|post-transition|14|5
+51|Sb|Antimon|121.76|metalloid|15|5
+52|Te|Tellur|127.60|metalloid|16|5
+53|I|Iod|126.90|halogen|17|5
+54|Xe|Xenon|131.29|noble|18|5
+55|Cs|Caesium|132.91|alkali|1|6
+56|Ba|Barium|137.33|alkaline|2|6
+57|La|Lanthan|138.91|lanthanide|0|6
+58|Ce|Cer|140.12|lanthanide|0|6
+59|Pr|Praseodym|140.91|lanthanide|0|6
+60|Nd|Neodym|144.24|lanthanide|0|6
+61|Pm|Promethium|145|lanthanide|0|6
+62|Sm|Samarium|150.36|lanthanide|0|6
+63|Eu|Europium|151.96|lanthanide|0|6
+64|Gd|Gadolinium|157.25|lanthanide|0|6
+65|Tb|Terbium|158.93|lanthanide|0|6
+66|Dy|Dysprosium|162.50|lanthanide|0|6
+67|Ho|Holmium|164.93|lanthanide|0|6
+68|Er|Erbium|167.26|lanthanide|0|6
+69|Tm|Thulium|168.93|lanthanide|0|6
+70|Yb|Ytterbium|173.05|lanthanide|0|6
+71|Lu|Lutetium|174.97|lanthanide|0|6
+72|Hf|Hafnium|178.49|transition|4|6
+73|Ta|Tantal|180.95|transition|5|6
+74|W|Wolfram|183.84|transition|6|6
+75|Re|Rhenium|186.21|transition|7|6
+76|Os|Osmium|190.23|transition|8|6
+77|Ir|Iridium|192.22|transition|9|6
+78|Pt|Platin|195.08|transition|10|6
+79|Au|Gold|196.97|transition|11|6
+80|Hg|Quecksilber|200.59|transition|12|6
+81|Tl|Thallium|204.38|post-transition|13|6
+82|Pb|Blei|207.2|post-transition|14|6
+83|Bi|Bismut|208.98|post-transition|15|6
+84|Po|Polonium|209|post-transition|16|6
+85|At|Astat|210|halogen|17|6
+86|Rn|Radon|222|noble|18|6
+87|Fr|Francium|223|alkali|1|7
+88|Ra|Radium|226|alkaline|2|7
+89|Ac|Actinium|227|actinide|0|7
+90|Th|Thorium|232.04|actinide|0|7
+91|Pa|Protactinium|231.04|actinide|0|7
+92|U|Uran|238.03|actinide|0|7
+93|Np|Neptunium|237|actinide|0|7
+94|Pu|Plutonium|244|actinide|0|7
+95|Am|Americium|243|actinide|0|7
+96|Cm|Curium|247|actinide|0|7
+97|Bk|Berkelium|247|actinide|0|7
+98|Cf|Californium|251|actinide|0|7
+99|Es|Einsteinium|252|actinide|0|7
+100|Fm|Fermium|257|actinide|0|7
+101|Md|Mendelevium|258|actinide|0|7
+102|No|Nobelium|259|actinide|0|7
+103|Lr|Lawrencium|266|actinide|0|7
+104|Rf|Rutherfordium|267|transition|4|7
+105|Db|Dubnium|268|transition|5|7
+106|Sg|Seaborgium|269|transition|6|7
+107|Bh|Bohrium|270|transition|7|7
+108|Hs|Hassium|269|transition|8|7
+109|Mt|Meitnerium|278|unknown|9|7
+110|Ds|Darmstadtium|281|unknown|10|7
+111|Rg|Roentgenium|282|unknown|11|7
+112|Cn|Copernicium|285|post-transition|12|7
+113|Nh|Nihonium|286|post-transition|13|7
+114|Fl|Flerovium|289|post-transition|14|7
+115|Mc|Moscovium|290|post-transition|15|7
+116|Lv|Livermorium|293|post-transition|16|7
+117|Ts|Tenness|294|halogen|17|7
+118|Og|Oganesson|294|noble|18|7
+`;
+  const ELEMENTS = RAW.trim().split(/\r?\n/).map(line => {
+    const [z, symbol, name, mass, category, group, period] = line.split('|');
+    return { z: Number(z), symbol, name, mass: Number(mass), category, group: Number(group), period: Number(period) };
+  });
+  const BY_SYMBOL = {};
+  ELEMENTS.forEach(e => { BY_SYMBOL[e.symbol] = e; });
+  window.HS_ELEMENTS = ELEMENTS;
+  window.HS_ELEMENT_BY_SYMBOL = BY_SYMBOL;
+})();

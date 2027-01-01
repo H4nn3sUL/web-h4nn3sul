@@ -1,5 +1,465 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>math lab | h4nn3sul</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script><script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js"></script><script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js"></script><script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js"></script><script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Extra.js"></script></head><body><div class="shell"><aside class="side"><a class="brand" href="index.html"><span class="sigil">h</span><span>h4nn3sul<small>personal intelligence</small></span></a><div class="navlabel">workspace</div><a class="nav" href="index.html"><i>◈</i> overview</a><a class="nav" href="news.html"><i>◉</i> news desk</a><a class="nav" href="markets.html"><i>⌁</i> markets</a><a class="nav active" href="math.html"><i>∑</i> math lab</a><a class="nav" href="chemistry.html"><i>⚗</i> chemistry lab</a><a class="nav" href="ops.html"><i>⌘</i> personal ops</a><div class="sidefoot"><span class="pulse"></span> systems ready<br><small>hannes scherthan</small></div></aside><main class="main"><header class="top"><span>03 / study systems / mathematics</span><a href="index.html">← command center</a></header><div class="content"><div class="pagehead"><div class="tag">MATH LAB / LK TOOLKIT</div><h1>See the method.</h1><p>Polynomial explorer for graphing, derivatives, antiderivatives, approximate real roots and definite integrals. Coefficients are entered from highest power to the constant term.</p></div><div class="panel"><div class="tag">FUNCTION EXPLORER</div><div class="row"><div><label class="label">POLYNOMIAL COEFFICIENTS · e.g. x³−6x²+11x−6 = 1,-6,11,-6</label><input id="coef" class="input" value="1,-6,11,-6"></div><div><label class="label">GRAPH WINDOW · x min, x max</label><input id="window" class="input" value="-5, 8"></div></div><button class="btn" id="calc" style="margin-top:12px">ANALYZE FUNCTION</button><canvas id="plot" class="canvas"></canvas><div id="out" class="output"></div></div><div class="row"><div class="panel"><div class="tag">FULL FUNCTION + CALCULUS TOOL</div><h2 style="margin-top:8px">Expression explorer</h2><p>Enter expressions using x, ^ for powers, and explicit multiplication (for example sin(x), x^2-4, e^x).</p><label class="label">FUNCTION f(x)</label><input id="expr" class="input" value="x^3-6*x^2+11*x-6"><div class="row"><div><label class="label">INTEGRAL LOWER BOUND</label><input id="lo" class="input" value="0" type="number"></div><div><label class="label">UPPER BOUND</label><input id="hi" class="input" value="2" type="number"></div></div><button class="btn" id="analyze" style="margin-top:12px">DERIVE · INTEGRATE · SOLVE</button><div class="output" id="casout"></div><div class="tag" style="margin-top:22px">STANDARD CALCULATOR</div><div class="row"><input id="basic" class="input" value="(7+5)*3^2/4"><button class="btn" id="basicGo">CALCULATE</button></div><div id="basicout" class="output"></div><p class="smallnote">Symbolic calculations use Nerdamer, a browser-based computer algebra library. It loads from jsDelivr, so this module needs an internet connection.</p></div><div class="panel"><div class="tag">POLYNOMIAL DIVISION</div><h2 style="margin-top:8px">Synthetic division</h2><p>Divide by (x − a); every bring-down, multiply and add step is shown.</p><label class="label">COEFFICIENTS</label><input class="input" id="dcoef" value="1,-6,11,-6"><label class="label">DIVISOR (x − a), VALUE OF a</label><input class="input" id="aval" value="2" type="number"><button class="btn" id="divide" style="margin-top:12px">SHOW WORKING</button><div id="dout" class="output"></div></div><div class="row"><div class="panel"><div class="tag">PROBABILITY / BINOMIAL DISTRIBUTION</div><h2 style="margin-top:8px">Binomial probabilities</h2><p>Calculate a single probability P(X = k) and cumulative P(X ≤ k).</p><div class="row"><div><label class="label">TRIALS n</label><input id="bn" class="input" type="number" value="10"></div><div><label class="label">SUCCESS PROBABILITY p</label><input id="bp" class="input" type="number" value="0.5" step="any"></div></div><label class="label">SUCCESSES k</label><input id="bk" class="input" type="number" value="5"><button class="btn" id="binom" style="margin-top:12px">CALCULATE</button><div class="output" id="bout"></div></div><div class="panel"><div class="tag">ANALYTIC GEOMETRY / VECTORS</div><h2 style="margin-top:8px">Vector toolkit</h2><p>For two 3D vectors: dot product, lengths and angle between them.</p><div class="row"><div><label class="label">VECTOR a (x,y,z)</label><input id="va" class="input" value="1,2,3"></div><div><label class="label">VECTOR b (x,y,z)</label><input id="vb" class="input" value="4,5,6"></div></div><button class="btn" id="vec" style="margin-top:12px">ANALYZE VECTORS</button><div class="output" id="vout"></div></div></div><div class="panel"><div class="tag">REFERENCE TOOLS</div><h2 style="margin-top:8px">Go further</h2><p>This custom tool focuses on polynomials. For arbitrary functions, implicit curves, transformations, matrices, probability and symbolic steps:</p><div class="chips"><a class="chip" href="https://www.desmos.com/calculator" target="_blank">DESMOS GRAPHING ↗</a><a class="chip" href="https://www.wolframalpha.com/" target="_blank">WOLFRAMALPHA ↗</a><a class="chip" href="https://www.geogebra.org/calculator" target="_blank">GEOGEBRA ↗</a></div><p class="smallnote">Numerical root search scans the entered interval and can miss repeated roots or roots outside it. The graph is a visual aid, not proof.</p></div></div><footer>H4NN3SUL <span>MATH LAB · LEARNING TOOL</span></footer></div></main></div><script>
-const $=s=>document.querySelector(s),fmt=n=>Number(n.toPrecision(7)).toString(),poly=(s)=>s.split(',').map(Number),val=(c,x)=>c.reduce((v,a)=>v*x+a,0);function graph(c,xmin,xmax){let cv=$('#plot'),d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;let z=cv.getContext('2d');z.scale(d,d);z.strokeStyle='#1e2936';z.lineWidth=1;for(let i=0;i<=10;i++){z.beginPath();z.moveTo(i*w/10,0);z.lineTo(i*w/10,h);z.stroke()}let ys=Array.from({length:500},(_,i)=>val(c,xmin+(xmax-xmin)*i/499)),lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(lo===hi){lo--;hi++}let pad=(hi-lo)*.08;lo-=pad;hi+=pad;z.strokeStyle='#8cbcff';z.lineWidth=2;z.beginPath();ys.forEach((y,i)=>{let xx=i*w/499,yy=h-(y-lo)/(hi-lo)*h;i?z.lineTo(xx,yy):z.moveTo(xx,yy)});z.stroke();z.strokeStyle='#4b5b6c';let y0=h-(0-lo)/(hi-lo)*h;z.beginPath();z.moveTo(0,y0);z.lineTo(w,y0);z.stroke()}
-$('#calc').onclick=()=>{let c=poly($('#coef').value),win=poly($('#window').value);if(c.length<2||c.some(x=>!Number.isFinite(x))||win.length!==2||win[0]>=win[1]){$('#out').textContent='Enter valid coefficients and an increasing graph interval.';return}while(c.length>1&&Math.abs(c[0])<1e-12)c.shift();let deriv=c.slice(0,-1).map((a,i)=>a*(c.length-i-1)),anti=c.map((a,i)=>a/(c.length-i)),n=2000,dx=(win[1]-win[0])/n,sum=val(c,win[0])+val(c,win[1]);for(let i=1;i<n;i++)sum+=(i%2?4:2)*val(c,win[0]+i*dx);let roots=[];for(let x=win[0],y=val(c,x);x<win[1];){let nx=Math.min(x+(win[1]-win[0])/2000,win[1]),ny=val(c,nx);if(y*ny<0){let a=x,b=nx,fa=y;for(let k=0;k<45;k++){let m=(a+b)/2,fm=val(c,m);if(fa*fm<=0)b=m;else{a=m;fa=fm}}roots.push((a+b)/2)}x=nx;y=ny}$('#out').textContent='f(x) coefficients: '+c.map(fmt).join(', ')+'\nf′(x) coefficients: '+(deriv.length?deriv.map(fmt).join(', '):'0')+'\n∫f(x)dx coefficients: '+anti.map(fmt).join(', ')+' + C\nreal zeros approx. in interval: '+(roots.length?roots.map(fmt).join(', '):'none detected (repeated roots may be missed)')+'\ndefinite integral ['+fmt(win[0])+', '+fmt(win[1])+'] ≈ '+fmt(sum*dx/3)+' (Simpson rule)';graph(c,...win)};$('#calc').click();$('#divide').onclick=()=>{let c=poly($('#dcoef').value),a=Number($('#aval').value);if(c.length<2||c.some(x=>!Number.isFinite(x))||!Number.isFinite(a)){$('#dout').textContent='Enter valid coefficients and a.';return}let q=[c[0]],s=['bring down: '+fmt(c[0])];for(let i=1;i<c.length;i++){let m=q[i-1]*a,r=c[i]+m;s.push(fmt(q[i-1])+' × '+fmt(a)+' = '+fmt(m)+'; '+fmt(c[i])+' + '+fmt(m)+' = '+fmt(r));q.push(r)}let rem=q.pop();$('#dout').textContent=s.join('\n')+'\nquotient coefficients: '+q.map(fmt).join(', ')+'\nremainder: '+fmt(rem)};
-document.querySelector('#analyze').onclick=()=>{let e=document.querySelector('#expr').value,lo=document.querySelector('#lo').value,hi=document.querySelector('#hi').value,o=document.querySelector('#casout');try{if(!window.nerdamer)throw Error('Math library has not loaded. Check your connection and refresh.');let d=nerdamer('diff('+e+',x)').toString(),it=nerdamer('integrate('+e+',x)').toString(),roots=nerdamer('solve('+e+',x)').toString(),def=nerdamer('defint('+e+',x,'+lo+','+hi+')').toString();o.textContent='f′(x) = '+d+'\nf(x) antiderivative = '+it+' + C\nsolutions f(x)=0: '+roots+'\ndefinite integral ['+lo+', '+hi+'] = '+def+'\n\nSteps: identify the expression, apply the symbolic differentiation/integration rules, then simplify. For a worked derivation, ask the tutor tool to show each rule used.'}catch(err){o.textContent='Could not calculate: '+err.message+'\nCheck syntax. Use * for multiplication and ^ for powers.'}};document.querySelector('#basicGo').onclick=()=>{try{if(!window.nerdamer)throw Error('Library not loaded');document.querySelector('#basicout').textContent=nerdamer(document.querySelector('#basic').value).evaluate().text()}catch(e){document.querySelector('#basicout').textContent='Check expression: '+e.message}};document.querySelector('#basic').onkeydown=e=>{if(e.key==='Enter')document.querySelector('#basicGo').click()};document.querySelector('#binom').onclick=()=>{let n=Number(document.querySelector('#bn').value),p=Number(document.querySelector('#bp').value),k=Number(document.querySelector('#bk').value),o=document.querySelector('#bout');if(!Number.isInteger(n)||!Number.isInteger(k)||n<0||k<0||k>n||p<0||p>1){o.textContent='Require integer 0 ≤ k ≤ n and probability 0 ≤ p ≤ 1.';return}let c=1;for(let i=1;i<=k;i++)c=c*(n-i+1)/i;let pmf=j=>{let q=1;for(let i=1;i<=j;i++)q=q*(n-i+1)/i;return q*Math.pow(p,j)*Math.pow(1-p,n-j)};let exact=pmf(k),cum=0;for(let j=0;j<=k;j++)cum+=pmf(j);o.textContent='P(X = '+k+') = C('+n+','+k+') p^k (1−p)^(n−k) = '+exact.toPrecision(7)+'\nP(X ≤ '+k+') = '+cum.toPrecision(7)};document.querySelector('#vec').onclick=()=>{let a=document.querySelector('#va').value.split(',').map(Number),b=document.querySelector('#vb').value.split(',').map(Number),o=document.querySelector('#vout');if(a.length!==3||b.length!==3||[...a,...b].some(x=>!Number.isFinite(x))){o.textContent='Enter three comma-separated numbers for each vector.';return}let dot=a.reduce((s,x,i)=>s+x*b[i],0),la=Math.hypot(...a),lb=Math.hypot(...b),angle=la&&lb?Math.acos(Math.max(-1,Math.min(1,dot/(la*lb))))*180/Math.PI:null;o.textContent='a · b = '+dot+'\n|a| = '+la.toPrecision(6)+'; |b| = '+lb.toPrecision(6)+'\nangle = '+(angle===null?'undefined for zero vector':angle.toFixed(4)+'°')};document.querySelector('#binom').click();document.querySelector('#vec').click();</script></body></html>
+<!doctype html>
+<html lang="de" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathe-Labor — Plotter, CAS &amp; Rechner | h4nn3sul</title>
+  <meta name="description" content="Mathe-Labor: Funktionsplotter mit Zoom, Polynom-Analyse, symbolisches Rechnen mit Nerdamer, Rechner, synthetische Division, Binomialverteilung, Vektoren, Matrizen, Statistik und quadratische Gleichungen.">
+  <meta name="author" content="Hannes Scherthan">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://h4nn3sul.github.io/web-h4nn3sul/math.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="h4nn3sul">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Mathe-Labor — Plotter, CAS &amp; Rechner | h4nn3sul">
+  <meta property="og:description" content="Funktionen plotten, Polynome erkunden, symbolisch rechnen und Gleichungen lösen – direkt im Browser.">
+  <meta property="og:url" content="https://h4nn3sul.github.io/web-h4nn3sul/math.html">
+  <meta property="og:image" content="https://h4nn3sul.github.io/web-h4nn3sul/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { try { var s = JSON.parse(localStorage.getItem('hs:settings') || '{}') || {}; var t = s.theme || 'system'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; document.documentElement.dataset.accent = s.accent || 'ember'; if (s.motion === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Extra.js"></script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/math.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="h4nn3sul – Startseite">
+        <span class="sigil" aria-hidden="true">h</span>
+        <span>h4nn3sul<small>persönlicher Schreibtisch</small></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html"><span data-icon="home"></span><span>Start</span></a>
+        <a href="news.html"><span data-icon="news"></span><span>Nachrichten</span></a>
+        <a href="markets.html"><span data-icon="chart"></span><span>Märkte</span></a>
+        <a href="math.html" aria-current="page"><span data-icon="sigma"></span><span>Mathe</span></a>
+        <a href="chemistry.html"><span data-icon="flask"></span><span>Chemie</span></a>
+        <a href="ops.html"><span data-icon="grid"></span><span>Tools</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn--sm header__search" type="button" data-palette-open aria-label="Befehlspalette öffnen (Strg + K)">
+          <span data-icon="search"></span><span class="btn__label">Suchen</span><kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn icon-btn--ghost" type="button" data-theme-toggle aria-label="Zu dunklem Design wechseln">
+          <span data-icon="moon" data-theme-icon="moon"></span>
+          <span data-icon="sun" data-theme-icon="sun"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="eyebrow"><span class="dot dot--accent"></span>03 — Lernen &amp; Rechnen</p>
+        <h1 class="display">Mathe-Labor –<br><em>sieh die Methode.</em></h1>
+        <p class="lede">Zehn Werkzeuge für Analysis, Algebra und Stochastik: vom interaktiven Funktionsplotter über symbolisches Rechnen bis zu Vektoren, Matrizen und Statistik. Alles rechnet lokal in deinem Browser.</p>
+      </header>
+
+      <nav class="subnav" aria-label="Werkzeuge auf dieser Seite">
+        <a class="chip" href="#plotter">Plotter</a>
+        <a class="chip" href="#polynom">Polynome</a>
+        <a class="chip" href="#cas">CAS</a>
+        <a class="chip" href="#rechner">Rechner</a>
+        <a class="chip" href="#division">Division</a>
+        <a class="chip" href="#binomial">Binomial</a>
+        <a class="chip" href="#vektoren">Vektoren</a>
+        <a class="chip" href="#matrix">Matrizen</a>
+        <a class="chip" href="#statistik">Statistik</a>
+        <a class="chip" href="#quadratisch">Quadratisch</a>
+      </nav>
+
+      <div class="tool-grid">
+        <!-- 01 Plotter -->
+        <section class="card tool-card span-all" id="plotter" aria-labelledby="plotter-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">01</span> Interaktiver Plotter</p>
+              <h2 class="card__title" id="plotter-title">Funktionen zeichnen</h2>
+            </div>
+            <button class="btn btn--ghost btn--sm" type="button" id="plotReset"><span data-icon="rotate"></span>Ansicht zurücksetzen</button>
+          </div>
+          <div class="tool-body">
+            <div class="form-grid">
+              <div class="field span-all">
+                <span class="label">Funktionen <span class="faint" style="text-transform:none;letter-spacing:0">(bis zu 4 · x, + − * / ^, sin, cos, tan, ln, log, sqrt, abs, e, pi …)</span></span>
+                <div class="stack" id="plotRows" style="--sp-4:0.5rem"></div>
+                <div><button class="btn btn--ghost btn--sm" type="button" id="plotAdd"><span data-icon="plus"></span>Funktion hinzufügen</button></div>
+              </div>
+              <div class="field">
+                <label class="label" for="plotXmin">x min</label>
+                <input class="input input--sm" id="plotXmin" type="number" value="-10" step="any" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label class="label" for="plotXmax">x max</label>
+                <input class="input input--sm" id="plotXmax" type="number" value="10" step="any" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label class="label" for="plotYmin">y min <span class="faint" style="text-transform:none;letter-spacing:0">(leer = auto)</span></label>
+                <input class="input input--sm" id="plotYmin" type="number" step="any" placeholder="automatisch" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label class="label" for="plotYmax">y max <span class="faint" style="text-transform:none;letter-spacing:0">(leer = auto)</span></label>
+                <input class="input input--sm" id="plotYmax" type="number" step="any" placeholder="automatisch" inputmode="decimal">
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="plotCanvas" aria-label="Graph der eingegebenen Funktionen" role="img"></canvas>
+              <div class="canvas-readout" id="plotReadout" aria-live="off">Mit der Maus über das Diagramm fahren · Scrollen zoomt · Ziehen verschiebt</div>
+            </div>
+            <div class="plot-legend" id="plotLegend" aria-hidden="true"></div>
+            <p class="hint" id="plotStatus" aria-live="polite">Gib eine oder mehrere Funktionen ein – der Graph erscheint sofort.</p>
+          </div>
+        </section>
+
+        <!-- 02 Polynom -->
+        <section class="card tool-card" id="polynom" aria-labelledby="polynom-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">02</span> Analysis</p>
+              <h2 class="card__title" id="polynom-title">Polynom-Explorer</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <p class="hint" style="margin:0">Koeffizienten von der höchsten Potenz bis zum konstanten Glied, z. B. <span class="mono">1,-6,11,-6</span> für x³ − 6x² + 11x − 6.</p>
+            <div class="form-grid">
+              <div class="field span-all">
+                <label class="label" for="polyCoef">Koeffizienten</label>
+                <input class="input input--sm mono" id="polyCoef" value="1,-6,11,-6" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field span-all">
+                <label class="label" for="polyWindow">Fenster · x min, x max</label>
+                <input class="input input--sm mono" id="polyWindow" value="-5, 8" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="polyGo"><span data-icon="sigma"></span>Analysieren</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="polyExport"><span data-icon="send"></span>An Plotter senden</button>
+            </div>
+            <div class="canvas-wrap canvas-wrap--sm"><canvas id="polyCanvas" aria-label="Graph des Polynoms" role="img"></canvas></div>
+            <div id="polyOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 03 CAS -->
+        <section class="card tool-card" id="cas" aria-labelledby="cas-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">03</span> Symbolisch · Nerdamer</p>
+              <h2 class="card__title" id="cas-title">CAS-Explorer</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="field">
+              <label class="label" for="casExpr">Funktion f(x)</label>
+              <input class="input input--sm mono" id="casExpr" value="x^3-6*x^2+11*x-6" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <span class="label">Beispiele</span>
+              <div class="formula-chips" id="casExamples">
+                <button type="button" data-expr="sin(x)*e^x">sin(x)*e^x</button>
+                <button type="button" data-expr="x^2-4">x^2-4</button>
+                <button type="button" data-expr="1/x">1/x</button>
+                <button type="button" data-expr="ln(x)">ln(x)</button>
+                <button type="button" data-expr="(x^2-1)/(x-1)">(x^2-1)/(x-1)</button>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="casLo">Integral unten</label>
+                <input class="input input--sm mono" id="casLo" type="number" value="0" step="any">
+              </div>
+              <div class="field">
+                <label class="label" for="casHi">Integral oben</label>
+                <input class="input input--sm mono" id="casHi" type="number" value="2" step="any">
+              </div>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="casGo"><span data-icon="sparkles"></span>Ableiten · Integrieren · Lösen</button>
+            </div>
+            <div class="cas-output" id="casOut" aria-live="polite"></div>
+            <p class="hint" id="casHint">CAS nutzt Nerdamer (lädt von jsDelivr, benötigt Internet). Schreibweise: <span class="mono">*</span> für Mal, <span class="mono">^</span> für Potenzen.</p>
+          </div>
+        </section>
+
+        <!-- 04 Rechner -->
+        <section class="card tool-card" id="rechner" aria-labelledby="rechner-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">04</span> Alltag</p>
+              <h2 class="card__title" id="rechner-title">Ausdrucksrechner</h2>
+            </div>
+            <button class="icon-btn icon-btn--ghost icon-btn--sm" type="button" id="calcClearHistory" aria-label="Verlauf löschen" title="Verlauf löschen"><span data-icon="trash"></span></button>
+          </div>
+          <div class="tool-body">
+            <div class="field">
+              <label class="label" for="calcExpr">Ausdruck</label>
+              <div class="inline-form">
+                <input class="input mono" id="calcExpr" value="(7+5)*3^2/4" autocomplete="off" spellcheck="false" inputmode="text">
+                <button class="btn btn--primary" type="button" id="calcGo">Berechnen</button>
+              </div>
+            </div>
+            <div class="result" id="calcOut" aria-live="polite">
+              <div class="result__label">Ergebnis</div>
+              <div class="result__big mono" id="calcValue">–</div>
+              <div class="hint" id="calcNote">Unterstützt + − * / ^ %, Klammern, sin, cos, tan, sqrt, cbrt, ln, log, abs, exp, round, min, max und Konstanten wie pi und e.</div>
+            </div>
+            <div class="formula-chips">
+              <button type="button" data-calc="sqrt(2)">√2</button>
+              <button type="button" data-calc="sin(pi/6)">sin(π/6)</button>
+              <button type="button" data-calc="100*1.19">100 × 1,19</button>
+              <button type="button" data-calc="2^10">2^10</button>
+              <button type="button" data-calc="log(1000)">log(1000)</button>
+              <button type="button" data-calc="20 % 7">20 mod 7</button>
+            </div>
+            <div>
+              <div class="label" style="margin-bottom:.3rem">Verlauf</div>
+              <div class="calc-history" id="calcHistory"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 Synthetische Division -->
+        <section class="card tool-card" id="division" aria-labelledby="division-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">05</span> Algebra</p>
+              <h2 class="card__title" id="division-title">Synthetische Division</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <p class="hint" style="margin:0">Division durch (x − a) mit jedem Bring-down-, Multiplikations- und Additionsschritt.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="divCoef">Koeffizienten</label>
+                <input class="input input--sm mono" id="divCoef" value="1,-6,11,-6" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field">
+                <label class="label" for="divA">a in (x − a)</label>
+                <input class="input input--sm mono" id="divA" type="number" value="2" step="any">
+              </div>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="divGo"><span data-icon="hash"></span>Rechenweg zeigen</button>
+            </div>
+            <div id="divOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 06 Binomial -->
+        <section class="card tool-card" id="binomial" aria-labelledby="binomial-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">06</span> Stochastik</p>
+              <h2 class="card__title" id="binomial-title">Binomialverteilung</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="form-grid form-grid--3">
+              <div class="field">
+                <label class="label" for="binN">Versuche n</label>
+                <input class="input input--sm mono" id="binN" type="number" value="10" min="0" step="1">
+              </div>
+              <div class="field">
+                <label class="label" for="binP">Trefferwahrsch. p</label>
+                <input class="input input--sm mono" id="binP" type="number" value="0.5" min="0" max="1" step="any">
+              </div>
+              <div class="field">
+                <label class="label" for="binK">Treffer k</label>
+                <input class="input input--sm mono" id="binK" type="number" value="5" min="0" step="1">
+              </div>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="binGo"><span data-icon="sigma"></span>Berechnen</button>
+            </div>
+            <div id="binOut" aria-live="polite"></div>
+            <div class="canvas-wrap canvas-wrap--sm" id="binBarsWrap" hidden><canvas id="binCanvas" aria-label="Balkendiagramm der Binomialverteilung" role="img"></canvas></div>
+          </div>
+        </section>
+
+        <!-- 07 Vektoren -->
+        <section class="card tool-card" id="vektoren" aria-labelledby="vec-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">07</span> Analytische Geometrie</p>
+              <h2 class="card__title" id="vec-title">Vektor-Werkzeug</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="form-grid">
+              <div class="field">
+                <label class="label" for="vecA">Vektor a (x, y, z)</label>
+                <input class="input input--sm mono" id="vecA" value="1,2,3" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="label" for="vecB">Vektor b (x, y, z)</label>
+                <input class="input input--sm mono" id="vecB" value="4,5,6" autocomplete="off">
+              </div>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="vecGo"><span data-icon="arrowUpRight"></span>Analysieren</button>
+            </div>
+            <div id="vecOut" aria-live="polite"></div>
+            <p class="hint" style="margin:0">Auch 2D möglich (z. B. <span class="mono">3,4</span>) – Kreuzprodukt und Spatprodukt gibt es nur im 3D-Fall.</p>
+          </div>
+        </section>
+
+        <!-- 08 Matrizen -->
+        <section class="card tool-card" id="matrix" aria-labelledby="matrix-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">08</span> Lineare Algebra</p>
+              <h2 class="card__title" id="matrix-title">Matrizen 3×3</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="form-grid">
+              <div class="field">
+                <span class="label">Matrix A</span>
+                <div class="matrix-grid" id="matA">
+                  <input class="input" value="2" aria-label="A Zeile 1 Spalte 1" inputmode="decimal"><input class="input" value="1" aria-label="A Zeile 1 Spalte 2" inputmode="decimal"><input class="input" value="0" aria-label="A Zeile 1 Spalte 3" inputmode="decimal">
+                  <input class="input" value="-1" aria-label="A Zeile 2 Spalte 1" inputmode="decimal"><input class="input" value="3" aria-label="A Zeile 2 Spalte 2" inputmode="decimal"><input class="input" value="1" aria-label="A Zeile 2 Spalte 3" inputmode="decimal">
+                  <input class="input" value="0" aria-label="A Zeile 3 Spalte 1" inputmode="decimal"><input class="input" value="1" aria-label="A Zeile 3 Spalte 2" inputmode="decimal"><input class="input" value="4" aria-label="A Zeile 3 Spalte 3" inputmode="decimal">
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">Matrix B</span>
+                <div class="matrix-grid" id="matB">
+                  <input class="input" value="1" aria-label="B Zeile 1 Spalte 1" inputmode="decimal"><input class="input" value="0" aria-label="B Zeile 1 Spalte 2" inputmode="decimal"><input class="input" value="2" aria-label="B Zeile 1 Spalte 3" inputmode="decimal">
+                  <input class="input" value="0" aria-label="B Zeile 2 Spalte 1" inputmode="decimal"><input class="input" value="1" aria-label="B Zeile 2 Spalte 2" inputmode="decimal"><input class="input" value="0" aria-label="B Zeile 2 Spalte 3" inputmode="decimal">
+                  <input class="input" value="3" aria-label="B Zeile 3 Spalte 1" inputmode="decimal"><input class="input" value="0" aria-label="B Zeile 3 Spalte 2" inputmode="decimal"><input class="input" value="1" aria-label="B Zeile 3 Spalte 3" inputmode="decimal">
+                </div>
+              </div>
+            </div>
+            <div class="cluster">
+              <div class="field" style="min-width:11rem">
+                <label class="label" for="matOp">Operation</label>
+                <select class="select input--sm" id="matOp">
+                  <option value="detA">det(A)</option>
+                  <option value="detB">det(B)</option>
+                  <option value="invA">A⁻¹ (invers)</option>
+                  <option value="add">A + B</option>
+                  <option value="sub">A − B</option>
+                  <option value="mul">A · B</option>
+                  <option value="transA">Aᵀ (transponiert)</option>
+                </select>
+              </div>
+              <button class="btn btn--primary btn--sm" type="button" id="matGo" style="margin-top:1.1rem"><span data-icon="grid"></span>Rechnen</button>
+            </div>
+            <div id="matOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 09 Statistik -->
+        <section class="card tool-card span-all" id="statistik" aria-labelledby="stat-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">09</span> Daten</p>
+              <h2 class="card__title" id="stat-title">Statistik-Rechner</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <div class="field">
+              <label class="label" for="statData">Datenreihe <span class="faint" style="text-transform:none;letter-spacing:0">(durch Komma, Leerzeichen, Semikolon oder Zeilenumbruch getrennt)</span></label>
+              <textarea class="textarea mono" id="statData" rows="2" spellcheck="false">12, 15, 15, 17, 19, 21, 22, 24, 29, 35</textarea>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="statGo"><span data-icon="chart"></span>Auswerten</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="statClear"><span data-icon="trash"></span>Leeren</button>
+            </div>
+            <div id="statOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 10 Quadratisch -->
+        <section class="card tool-card" id="quadratisch" aria-labelledby="quad-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow"><span class="tool-num">10</span> Gleichungen</p>
+              <h2 class="card__title" id="quad-title">Quadratische Gleichung</h2>
+            </div>
+          </div>
+          <div class="tool-body">
+            <p class="hint" style="margin:0">Löst <span class="mono">a·x² + b·x + c = 0</span> mit Diskriminante, Nullstellen, Scheitelpunkt und faktorisierter Form.</p>
+            <div class="form-grid form-grid--3">
+              <div class="field">
+                <label class="label" for="quadA">a</label>
+                <input class="input input--sm mono" id="quadA" type="number" value="1" step="any">
+              </div>
+              <div class="field">
+                <label class="label" for="quadB">b</label>
+                <input class="input input--sm mono" id="quadB" type="number" value="-6" step="any">
+              </div>
+              <div class="field">
+                <label class="label" for="quadC">c</label>
+                <input class="input input--sm mono" id="quadC" type="number" value="5" step="any">
+              </div>
+            </div>
+            <div class="cluster">
+              <button class="btn btn--primary btn--sm" type="button" id="quadGo"><span data-icon="sigma"></span>Lösen</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="quadToPlot"><span data-icon="send"></span>An Plotter senden</button>
+            </div>
+            <div id="quadOut" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Referenzen -->
+        <section class="card span-all" aria-labelledby="refs-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">Weiterlernen</p>
+              <h2 class="card__title" id="refs-title">Referenzwerkzeuge</h2>
+            </div>
+          </div>
+          <p class="small muted" style="margin-bottom:.9rem;max-width:70ch">Für implizite Kurven, 3D-Darstellungen und Schritt-für-Schritt-Lösungen von Profi-Systemen:</p>
+          <div class="cluster">
+            <a class="chip" href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Desmos <span data-icon="arrowUpRight"></span></a>
+            <a class="chip" href="https://www.wolframalpha.com/" target="_blank" rel="noopener noreferrer">WolframAlpha <span data-icon="arrowUpRight"></span></a>
+            <a class="chip" href="https://www.geogebra.org/calculator" target="_blank" rel="noopener noreferrer">GeoGebra <span data-icon="arrowUpRight"></span></a>
+            <a class="chip" href="https://www.serlo.org/mathe" target="_blank" rel="noopener noreferrer">Serlo Mathe <span data-icon="arrowUpRight"></span></a>
+          </div>
+          <p class="hint" style="margin-top:.9rem">Numerische Nullstellen- und Integralnäherungen können wiederholte Nullstellen oder Polstellen übersehen. Das Diagramm ist eine visuelle Hilfe, kein Beweis.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Hannes Scherthan <span class="dot"></span> <span class="mono">h4nn3sul</span></span>
+      <div class="footer-links">
+        <button class="btn btn--ghost btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Tastenkürzel</button>
+        <a href="https://github.com/H4nn3sUL/web-h4nn3sul" target="_blank" rel="noopener">GitHub <span data-icon="arrowUpRight"></span></a>
+        <span class="badge">rechnet lokal</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Schnellnavigation">
+    <ul>
+      <li><a href="index.html"><span data-icon="home"></span>Start</a></li>
+      <li><a href="news.html"><span data-icon="news"></span>News</a></li>
+      <li><a href="markets.html"><span data-icon="chart"></span>Märkte</a></li>
+      <li><a href="math.html" aria-current="page"><span data-icon="sigma"></span>Mathe</a></li>
+      <li><a href="chemistry.html"><span data-icon="flask"></span>Chemie</a></li>
+      <li><a href="ops.html"><span data-icon="grid"></span>Tools</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

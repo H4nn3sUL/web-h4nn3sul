@@ -1,45 +1,656 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07090d"><title>personal ops | h4nn3sul</title><link rel="stylesheet" href="style.css"><style>
-.opsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opsgrid .wide{grid-column:1/-1}.taskrow{display:grid;grid-template-columns:1fr 125px 130px auto;gap:7px}.tasklist{list-style:none;padding:0;margin:10px 0}.taskitem{display:grid;grid-template-columns:auto 1fr auto auto;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #1d2834;font-size:11px}.taskitem.done span{text-decoration:line-through;color:#667689}.priority{font:8px 'DM Mono',monospace;color:#b9d1ea}.taskactions{display:flex;gap:4px}.mini{padding:5px 7px}.timerbig{font:52px 'DM Mono',monospace;color:#c6e1ff;text-align:center;margin:20px}.ctrls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.savehint{font:8px 'DM Mono',monospace;color:#6f8297;text-align:right}.voicebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.systemline{display:flex;justify-content:space-between;border-bottom:1px solid #202833;padding:8px 0;font:10px 'DM Mono',monospace;color:#a9b8c8}.sysval{color:#8ce1c9}.flashcard{min-height:125px;display:grid;place-items:center;text-align:center;background:#080b10;border:1px solid #293444;border-radius:6px;padding:18px;font-size:15px;line-height:1.6;margin:10px 0}.flash-actions{display:flex;gap:7px;flex-wrap:wrap}.output textarea{width:100%;min-height:100px;background:transparent;border:0;color:inherit;font:inherit;resize:vertical}.kv{display:flex;gap:8px;align-items:center}.kv>*{flex:1}.meter{height:4px;background:#202833;margin:8px 0;border-radius:4px}.meter i{display:block;height:100%;background:var(--cyan);border-radius:4px;width:0}.modepill{font:8px 'DM Mono',monospace;color:var(--cyan)}@media(max-width:700px){.opsgrid{grid-template-columns:1fr}.opsgrid .wide{grid-column:auto}.taskrow{grid-template-columns:1fr 1fr}.taskrow input:first-child{grid-column:1/-1}.taskitem{grid-template-columns:auto 1fr auto}.taskactions{grid-column:2/-1;justify-content:flex-end}}
-</style><link rel="stylesheet" href="ops-extra.css"></head><body><div class="shell"><aside class="side"><a class="brand" href="index.html"><span class="sigil">h</span><span>h4nn3sul<small>personal intelligence</small></span></a><div class="navlabel">workspace</div><a class="nav" href="index.html"><i>◈</i> overview</a><a class="nav" href="news.html"><i>◉</i> news desk</a><a class="nav" href="markets.html"><i>⌁</i> markets</a><a class="nav" href="math.html"><i>∑</i> math lab</a><a class="nav" href="chemistry.html"><i>⚗</i> chemistry lab</a><a class="nav active" href="ops.html"><i>⌘</i> personal ops</a><div class="sidefoot"><span class="pulse"></span> local tools ready<br><small>data stays in this browser</small></div></aside><main class="main"><header class="top"><span>05 / personal operations</span><a href="index.html">← command center</a></header><div class="content"><div class="pagehead"><div class="tag">PERSONAL OPS / LOCAL-FIRST</div><h1>Your control room.</h1><p>Useful tools that run in this browser: planning, voice commands, focus sessions, study cards, utilities and local backups. Your personal data stays on this device unless you export it.</p></div>
-<div class="opsgrid">
-<section class="panel wide"><div class="tag">TASK CONTROL / PERSISTENT ON THIS DEVICE</div><h2 style="margin-top:8px">Mission list</h2><div class="taskrow"><input id="newTask" class="input" maxlength="140" placeholder="What needs doing?"><select id="taskPrio" class="input"><option value="normal">normal</option><option value="high">high priority</option><option value="low">low priority</option></select><input id="taskDue" class="input" type="date" aria-label="Due date"><button id="addTask" class="btn">ADD</button></div><div class="kv"><select id="taskFilter" class="input" style="margin-top:8px"><option value="all">all tasks</option><option value="open">open</option><option value="done">completed</option></select><button id="clearTasks" class="btn" style="margin-top:8px">CLEAR COMPLETED</button></div><ul id="tasks" class="tasklist"></ul></section>
-<section class="panel"><div class="tag">FOCUS / SESSION TIMER</div><h2 style="margin-top:8px">Stay on task</h2><div id="timer" class="timerbig">25:00</div><div class="ctrls"><button id="startTimer" class="btn">START</button><button id="resetTimer" class="btn">RESET</button></div><div class="chips" style="justify-content:center;margin-top:12px"><button class="chip preset" data-min="25">25 MIN</button><button class="chip preset" data-min="50">50 MIN</button><button class="chip preset" data-min="5">5 MIN BREAK</button></div><p id="timerState" class="smallnote" style="text-align:center">Ready when you are. Keep this tab open for the timer.</p></section>
-<section class="panel"><div class="tag">VOICE / BROWSER SPEECH</div><h2 style="margin-top:8px">Talk to the dashboard</h2><p>Uses your browser’s speech recognition when supported. Voice is processed by the browser; commands only navigate or add local notes/tasks.</p><div class="voicebox"><button id="listen" class="btn">🎙 START LISTENING</button><button id="sayHello" class="btn">TEST VOICE</button><span id="voiceStatus" class="modepill">STANDBY</span></div><label class="label">COMMAND EXAMPLES</label><p class="smallnote">“open news” · “open math” · “add task study chemistry” · “note remember to revise” · “what time is it”</p><div id="heard" class="output">No command yet.</div></section>
-<section class="panel"><div class="tag">QUICK NOTES / AUTO-SAVE</div><h2 style="margin-top:8px">Scratchpad</h2><textarea id="notes" class="input" maxlength="5000" rows="7" placeholder="Ideas, reminders, things to look up…"></textarea><div id="notesStatus" class="savehint">SAVED LOCALLY</div></section>
-<section class="panel"><div class="tag">LEARNING / FLASHCARDS</div><h2 style="margin-top:8px">Build a study deck</h2><p>One card per line, question and answer separated by <code>::</code>.</p><textarea id="deckInput" class="input" rows="4" placeholder="What is a derivative? :: Instantaneous rate of change.&#10;What is Avogadro’s constant? :: 6.022 × 10²³ mol⁻¹"></textarea><div class="ctrls" style="justify-content:flex-start"><button id="saveDeck" class="btn">SAVE DECK</button><button id="studyDeck" class="btn">STUDY</button><button id="flipCard" class="btn">SHOW ANSWER</button></div><div id="flashcard" class="flashcard">Add cards to start a study session.</div><div class="flash-actions"><button id="again" class="btn mini">AGAIN</button><button id="known" class="btn mini">I KNOW THIS</button><span id="cardCount" class="modepill"></span></div></section>
-<section class="panel"><div class="tag">QUICK CALCULATOR</div><h2 style="margin-top:8px">Arithmetic</h2><p>Supports + − × ÷, powers and parentheses. No code execution.</p><div class="kv"><input id="calcInput" class="input" value="(18 + 6) / 3^2"><button id="calcGo" class="btn">=</button></div><div id="calcResult" class="output">8/3</div></section>
-<section class="panel"><div class="tag">CONVERSION / UNITS</div><h2 style="margin-top:8px">Unit converter</h2><div class="kv"><input id="unitValue" class="input" type="number" value="1" step="any"><select id="unitFrom" class="input"><option value="km">km</option><option value="mi">miles</option><option value="m">meters</option><option value="cm">centimeters</option><option value="kg">kg</option><option value="lb">pounds</option><option value="c">°C</option><option value="f">°F</option><option value="l">liters</option><option value="gal">US gallons</option></select></div><div class="kv"><span class="modepill">TO</span><select id="unitTo" class="input"><option value="mi">miles</option><option value="km">km</option><option value="m">meters</option><option value="cm">centimeters</option><option value="kg">kg</option><option value="lb">pounds</option><option value="c">°C</option><option value="f">°F</option><option value="l">liters</option><option value="gal">US gallons</option></select></div><button id="convert" class="btn" style="margin-top:10px">CONVERT</button><div id="conversion" class="output"></div></section>
-<section class="panel"><div class="tag">DEVICE / CAPABILITIES</div><h2 style="margin-top:8px">System diagnostics</h2><div class="systemline"><span>connection</span><span id="online" class="sysval">checking</span></div><div class="systemline"><span>network type</span><span id="network" class="sysval">—</span></div><div class="systemline"><span>battery</span><span id="battery" class="sysval">not exposed by browser</span></div><div class="systemline"><span>memory estimate</span><span id="memory" class="sysval">not exposed by browser</span></div><p class="smallnote">Browser privacy settings control which diagnostics are available. No location or camera access is requested.</p></section>
-<section class="panel"><div class="tag">TEXT / FILE UTILITIES</div><h2 style="margin-top:8px">Text quick analysis</h2><p>Paste text or load a plain text/Markdown file. Processing stays in this tab.</p><input id="textFile" class="input" type="file" accept=".txt,.md,.csv,text/plain,text/markdown"><textarea id="textBody" class="input" rows="5" placeholder="Paste text to inspect…"></textarea><button id="analyzeText" class="btn" style="margin-top:9px">ANALYZE TEXT</button><div id="textStats" class="output">No text analyzed.</div></section>
-<section class="panel"><div class="tag">PREFERENCES / PERSONALIZATION</div><h2 style="margin-top:8px">Interface tone</h2><p>Change the highlight color; the preference saves on this device.</p><div class="chips"><button class="chip theme" data-theme="blue">STARK BLUE</button><button class="chip theme" data-theme="green">FRIDAY GREEN</button><button class="chip theme" data-theme="red">MARK L RED</button><button class="chip theme" data-theme="restore">DEFAULT</button></div><label class="label">AUDIO</label><button id="audioToggle" class="btn">SOUND: OFF</button><p class="smallnote">Sound effects are opt-in and synthesized locally.</p></section>
-<section class="panel wide"><div class="tag">BACKUP / MOVE YOUR LOCAL DATA</div><h2 style="margin-top:8px">Export or restore</h2><p>Tasks, notes, study cards and preferences are stored in this browser profile. Export a JSON backup to move them; importing replaces those local records.</p><div class="chips"><button id="exportData" class="btn">EXPORT BACKUP</button><label class="btn" for="importData">IMPORT BACKUP</label><input id="importData" type="file" accept="application/json" hidden></div><div id="backupStatus" class="smallnote" style="margin-top:10px"></div></section>
-</div><footer>H4NN3SUL <span>LOCAL-FIRST · NO AI API KEY STORED HERE</span></footer></div></main></div>
-<script>
-(()=>{'use strict';const $=s=>document.querySelector(s),KEY='h4nn3sul.ops.v2';let data;try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{data={}}data.tasks=Array.isArray(data.tasks)?data.tasks:[];data.notes=typeof data.notes==='string'?data.notes:'';data.cards=Array.isArray(data.cards)?data.cards:[];data.theme=data.theme||'blue';data.audio=!!data.audio;function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-// Tasks
-function renderTasks(){let list=$('#tasks'),filter=$('#taskFilter').value;list.replaceChildren();let rows=data.tasks.map((t,i)=>({...t,i})).filter(t=>filter==='all'||(filter==='open'&&!t.done)||(filter==='done'&&t.done)).sort((a,b)=>({high:0,normal:1,low:2}[a.priority]-{high:0,normal:1,low:2}[b.priority])||((a.due||'9999').localeCompare(b.due||'9999')));for(const t of rows){let li=document.createElement('li');li.className='taskitem'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.setAttribute('aria-label','Complete task');cb.onchange=()=>{data.tasks[t.i].done=cb.checked;save();renderTasks()};let title=document.createElement('span');title.textContent=t.text;let pr=document.createElement('span');pr.className='priority';pr.textContent=t.priority.toUpperCase()+(t.due?' · '+t.due:'');let acts=document.createElement('span');acts.className='taskactions';let edit=document.createElement('button');edit.className='btn mini';edit.textContent='EDIT';edit.onclick=()=>{let v=prompt('Edit task',t.text);if(v&&v.trim()){data.tasks[t.i].text=v.trim();save();renderTasks()}};let del=document.createElement('button');del.className='btn mini';del.textContent='×';del.title='Delete task';del.onclick=()=>{data.tasks.splice(t.i,1);save();renderTasks()};acts.append(edit,del);li.append(cb,title,pr,acts);list.append(li)}}
-$('#addTask').onclick=()=>{let text=$('#newTask').value.trim();if(!text)return;data.tasks.push({text,priority:$('#taskPrio').value,due:$('#taskDue').value||'',done:false,id:crypto.randomUUID?.()||String(Date.now())});$('#newTask').value='';save();renderTasks()};$('#newTask').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#addTask').click()}};$('#taskFilter').onchange=renderTasks;$('#clearTasks').onclick=()=>{data.tasks=data.tasks.filter(t=>!t.done);save();renderTasks()};renderTasks();
-// Notes
-$('#notes').value=data.notes;$('#notes').oninput=()=>{data.notes=$('#notes').value;save();$('#notesStatus').textContent='SAVED '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
-// Focus timer, alert and optional local chime
-let seconds=1500,tick=null;function showTime(){let m=Math.floor(seconds/60),s=seconds%60;$('#timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}function beep(){if(!data.audio)return;try{let c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=660;g.gain.value=.07;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.25)}catch{}}$('#startTimer').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('#startTimer').textContent='RESUME';$('#timerState').textContent='Paused.';return}$('#startTimer').textContent='PAUSE';$('#timerState').textContent='Focus session running';tick=setInterval(()=>{seconds--;showTime();if(seconds<=0){clearInterval(tick);tick=null;$('#startTimer').textContent='START AGAIN';$('#timerState').textContent='Session complete — take a short break.';beep();if('Notification'in window&&Notification.permission==='granted')new Notification('Focus session complete',{body:'Nice work. Take a short break.'})}},1000)};$('#resetTimer').onclick=()=>{clearInterval(tick);tick=null;seconds=1500;showTime();$('#startTimer').textContent='START';$('#timerState').textContent='Timer reset.'};document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{$('#resetTimer').click();seconds=Number(b.dataset.min)*60;showTime()});
-// Voice control: browser-native, capability gated
-const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;function speak(msg){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(msg);u.lang='en-GB';u.rate=.94;window.speechSynthesis.speak(u)}function command(raw){let s=raw.toLowerCase().trim(),msg='I did not recognize that command.';if(/open (news|news desk)/.test(s)){location.href='news.html';return}if(/open (math|math lab)/.test(s)){location.href='math.html';return}if(/open (chemistry|chemistry lab)/.test(s)){location.href='chemistry.html';return}if(/open (markets|market watch)/.test(s)){location.href='markets.html';return}if(/open (home|overview|dashboard)/.test(s)){location.href='index.html';return}let task=s.match(/^(?:add task|task add)\s+(.+)/);if(task){data.tasks.push({text:task[1],priority:'normal',due:'',done:false,id:String(Date.now())});save();renderTasks();msg='Task added: '+task[1]}else{let note=s.match(/^(?:note|remember)\s+(.+)/);if(note){data.notes=(data.notes?data.notes+'\n':'')+note[1];$('#notes').value=data.notes;save();msg='Note saved.'}else if(/what time|time is it/.test(s))msg='It is '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});else if(s.includes('help'))msg='Try open news, open math, add task followed by your task, or note followed by a reminder.'}$('#heard').textContent='You said: '+raw+'\n'+msg;speak(msg)}if(SpeechRec){let rec=new SpeechRec();rec.lang='en-GB';rec.interimResults=false;rec.onstart=()=>{$('#voiceStatus').textContent='LISTENING'};rec.onend=()=>{$('#voiceStatus').textContent='STANDBY'};rec.onerror=e=>{$('#voiceStatus').textContent='ERROR: '+e.error};rec.onresult=e=>command(e.results[0][0].transcript);$('#listen').onclick=()=>{try{rec.start()}catch{}}}else{$('#listen').disabled=true;$('#voiceStatus').textContent='VOICE INPUT UNSUPPORTED'}$('#sayHello').onclick=()=>speak('Jarvis systems online. How can I help?');
-// Calculator: vetted arithmetic grammar, no eval or arbitrary code
-function calc(src){let t=src.replace(/\s+/g,'');if(!/^[0-9.+\-*/^()]+$/.test(t))throw Error('Only numbers and + − × ÷ ^ parentheses are supported.');let i=0;function expr(){let x=term();while(t[i]==='+'||t[i]==='-'){let op=t[i++],y=term();x=op==='+'?x+y:x-y}return x}function term(){let x=power();while(t[i]==='*'||t[i]==='/'){let op=t[i++],y=power();if(op==='/'&&y===0)throw Error('Division by zero.');x=op==='*'?x*y:x/y}return x}function power(){let x=unary();if(t[i]==='^'){i++;x=Math.pow(x,power())}return x}function unary(){if(t[i]==='+'){i++;return unary()}if(t[i]==='-'){i++;return -unary()}return atom()}function atom(){if(t[i]==='('){i++;let x=expr();if(t[i++]!==')')throw Error('Missing closing parenthesis.');return x}let m=t.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i);if(!m)throw Error('Expected a number.');i+=m[0].length;return Number(m[0])}let n=expr();if(i<t.length||!Number.isFinite(n))throw Error('Check expression.');return n}$('#calcGo').onclick=()=>{try{$('#calcResult').textContent=String(calc($('#calcInput').value))}catch(e){$('#calcResult').textContent=e.message}};$('#calcInput').onkeydown=e=>{if(e.key==='Enter')$('#calcGo').click()};$('#calcGo').click();
-// Conversions
-const groups={km:['km','mi','m'],mi:['km','mi'],m:['km','m','cm'],cm:['m','cm'],kg:['kg','lb'],lb:['kg','lb'],c:['c','f'],f:['c','f'],l:['l','gal'],gal:['l','gal']};function convert(v,a,b){if(!groups[a]?.includes(b))throw Error('Choose compatible units.');let base={km:v*1000,mi:v*1609.344,m:v,cm:v/100,kg:v,lb:v*.45359237,c:v,f:(v-32)*5/9,l:v,gal:v*3.785411784}[a];return {km:base/1000,mi:base/1609.344,m:base,cm:base*100,kg:base,lb:base/.45359237,c:base,f:base*9/5+32,l:base,gal:base/3.785411784}[b]}$('#unitFrom').onchange=()=>{let a=$('#unitFrom').value;$('#unitTo').value=groups[a].find(x=>x!==a)||a};$('#convert').onclick=()=>{try{$('#conversion').textContent=$('#unitValue').value+' '+$('#unitFrom').value+' = '+convert(Number($('#unitValue').value),$('#unitFrom').value,$('#unitTo').value).toPrecision(8)+' '+$('#unitTo').value}catch(e){$('#conversion').textContent=e.message}};$('#convert').click();
-// Flashcards
-let deck=data.cards.map(c=>({q:String(c.q||''),a:String(c.a||'')})),idx=0,flipped=false;function card(){let c=deck[idx];$('#flashcard').textContent=c?(flipped?c.a:c.q):'Add cards to start a study session.';$('#cardCount').textContent=deck.length?(idx+1)+' / '+deck.length+' · known '+(data.known||0):''}$('#saveDeck').onclick=()=>{deck=$('#deckInput').value.split(/\r?\n/).map(x=>x.split('::')).filter(x=>x.length>=2).map(x=>({q:x[0].trim(),a:x.slice(1).join('::').trim()})).filter(x=>x.q&&x.a);data.cards=deck;data.known=0;idx=0;flipped=false;save();card()};$('#studyDeck').onclick=()=>{if(!deck.length)$('#saveDeck').click();else{idx=0;flipped=false;card()}};$('#flipCard').onclick=()=>{if(deck.length){flipped=!flipped;card()}};$('#again').onclick=()=>{if(deck.length){idx=(idx+1)%deck.length;flipped=false;card()}};$('#known').onclick=()=>{if(deck.length){data.known=(data.known||0)+1;save();idx=(idx+1)%deck.length;flipped=false;card()}};$('#deckInput').value=deck.map(c=>c.q+' :: '+c.a).join('\n');card();
-// Plain text analysis; no upload to a service
-$('#textFile').onchange=async()=>{let f=$('#textFile').files[0];if(f){if(f.size>2e6){$('#textStats').textContent='File too large (limit 2 MB).';return}$('#textBody').value=await f.text()}};$('#analyzeText').onclick=()=>{let s=$('#textBody').value.trim();if(!s){$('#textStats').textContent='Paste or load text first.';return}let words=s.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)||[],sent=(s.match(/[.!?]+(?=\s|$)/g)||[]).length,lines=s.split(/\r?\n/).filter(x=>x.trim());$('#textStats').textContent='Characters: '+s.length+'\nWords: '+words.length+'\nLines: '+lines.length+'\nApprox. reading time: '+Math.max(1,Math.ceil(words.length/220))+' min\n\nFirst lines:\n'+lines.slice(0,5).join('\n')+'\n\nThis is local text analysis, not an AI summary.'};
-// Diagnostics, graceful capability detection
-function sys(){ $('#online').textContent=navigator.onLine?'online':'offline';let c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;$('#network').textContent=c?[c.effectiveType||'',c.downlink?c.downlink+' Mb/s':''].filter(Boolean).join(' · '):'not exposed';if(performance.memory)$('#memory').textContent=(performance.memory.usedJSHeapSize/1048576).toFixed(0)+' MB tab heap';}sys();window.addEventListener('online',sys);window.addEventListener('offline',sys);if(navigator.getBattery)navigator.getBattery().then(b=>{let upd=()=>$('#battery').textContent=Math.round(b.level*100)+'%'+(b.charging?' · charging':'');upd();b.addEventListener('levelchange',upd);b.addEventListener('chargingchange',upd)}).catch(()=>{});setInterval(sys,15000);
-// Themes and sound
-const colors={blue:['#8cbcff','#69e2dc','#1e5e96'],green:['#91efbb','#65e4ae','#1e7955'],red:['#ff8d83','#efbb69','#943c43']};function theme(t){if(t==='restore'){document.documentElement.style.removeProperty('--blue');document.documentElement.style.removeProperty('--cyan');document.documentElement.style.removeProperty('--line');data.theme='blue'}else{let c=colors[t]||colors.blue;['--blue','--cyan','--line'].forEach((k,i)=>document.documentElement.style.setProperty(k,c[i]));data.theme=t}save()}theme(data.theme);document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>theme(b.dataset.theme));$('#audioToggle').textContent='SOUND: '+(data.audio?'ON':'OFF');$('#audioToggle').onclick=()=>{data.audio=!data.audio;save();$('#audioToggle').textContent='SOUND: '+(data.audio?'ON':'OFF');beep()};
-// Export/import: allow-listed keys only
-$('#exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='h4nn3sul-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);$('#backupStatus').textContent='Backup downloaded.'};$('#importData').onchange=async()=>{try{let f=$('#importData').files[0];if(!f)return;if(f.size>1e6)throw Error('Backup file exceeds 1 MB.');let d=JSON.parse(await f.text());if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.cards)||typeof d.notes!=='string')throw Error('This file is not a compatible dashboard backup.');data={tasks:d.tasks.filter(t=>t&&typeof t.text==='string').map(t=>({text:t.text.slice(0,140),priority:['high','normal','low'].includes(t.priority)?t.priority:'normal',due:typeof t.due==='string'?t.due:'',done:!!t.done})),cards:d.cards.filter(c=>c&&typeof c.q==='string'&&typeof c.a==='string').map(c=>({q:c.q.slice(0,500),a:c.a.slice(0,1000)})),notes:d.notes.slice(0,5000),theme:['blue','green','red'].includes(d.theme)?d.theme:'blue',audio:!!d.audio,known:Math.max(0,Number(d.known)||0)};save();location.reload()}catch(e){$('#backupStatus').textContent='Import failed: '+e.message}};
+<!doctype html>
+<html lang="de" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools — Aufgaben, Fokus, Lernen &amp; Alltag | h4nn3sul</title>
+  <meta name="description" content="Persönlicher Arbeitsbereich: Aufgaben, Fokus-Timer, Notizen mit Markdown-Vorschau, Lernkarten, Gewohnheiten, Wetter, Weltuhren, Countdowns, Einheitenrechner, Textanalyse, Diagnose und Backup.">
+  <meta name="author" content="Hannes Scherthan">
+  <meta name="theme-color" content="#f4f0e7">
+  <link rel="canonical" href="https://h4nn3sul.github.io/web-h4nn3sul/ops.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="h4nn3sul">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Tools — Aufgaben, Fokus, Lernen &amp; Alltag | h4nn3sul">
+  <meta property="og:description" content="Dein persönlicher Arbeitsbereich: alles lokal im Browser, ohne Konto.">
+  <meta property="og:url" content="https://h4nn3sul.github.io/web-h4nn3sul/ops.html">
+  <meta property="og:image" content="https://h4nn3sul.github.io/web-h4nn3sul/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { try { var s = JSON.parse(localStorage.getItem('hs:settings') || '{}') || {}; var t = s.theme || 'system'; if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; document.documentElement.dataset.accent = s.accent || 'ember'; if (s.motion === 'reduced') document.documentElement.dataset.motion = 'reduced'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+  </script>
+  <script src="assets/js/core.js" defer></script>
+  <script src="assets/js/ops.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-})();
-</script><script src="ops-extra.js"></script></body></html>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="h4nn3sul – Startseite">
+        <span class="sigil" aria-hidden="true">h</span>
+        <span>h4nn3sul<small>persönlicher Schreibtisch</small></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html"><span data-icon="home"></span><span>Start</span></a>
+        <a href="news.html"><span data-icon="news"></span><span>Nachrichten</span></a>
+        <a href="markets.html"><span data-icon="chart"></span><span>Märkte</span></a>
+        <a href="math.html"><span data-icon="sigma"></span><span>Mathe</span></a>
+        <a href="chemistry.html"><span data-icon="flask"></span><span>Chemie</span></a>
+        <a href="ops.html" aria-current="page"><span data-icon="grid"></span><span>Tools</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn--sm header__search" type="button" data-palette-open aria-label="Befehlspalette öffnen (Strg + K)">
+          <span data-icon="search"></span><span class="btn__label">Suchen</span><kbd>⌘K</kbd>
+        </button>
+        <button class="icon-btn icon-btn--ghost" type="button" data-theme-toggle aria-label="Zu dunklem Design wechseln">
+          <span data-icon="moon" data-theme-icon="moon"></span>
+          <span data-icon="sun" data-theme-icon="sun"></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
+  <main id="main" class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="eyebrow"><span class="dot dot--accent"></span>05 — Dein Arbeitsbereich</p>
+        <h1 class="display">Alles im Griff –<br><em>an einem Ort.</em></h1>
+        <p class="lede">Aufgaben, Fokus, Notizen, Lernkarten, Gewohnheiten und Alltag. Alles wird lokal in deinem Browser gespeichert – kein Konto, kein Tracking, keine Cloud nötig.</p>
+      </header>
+
+      <div class="ops-layout">
+        <nav class="ops-nav" role="tablist" aria-label="Bereiche der Tools" aria-orientation="vertical">
+          <button type="button" role="tab" id="tab-aufgaben" data-tab="aufgaben" aria-controls="panel-aufgaben" aria-selected="true" tabindex="0"><span data-icon="checkCircle"></span>Aufgaben<span class="ops-nav__count" id="navTaskCount"></span></button>
+          <button type="button" role="tab" id="tab-fokus" data-tab="fokus" aria-controls="panel-fokus" aria-selected="false" tabindex="-1"><span data-icon="timer"></span>Fokus<span class="ops-nav__count" id="navFocusCount"></span></button>
+          <button type="button" role="tab" id="tab-notizen" data-tab="notizen" aria-controls="panel-notizen" aria-selected="false" tabindex="-1"><span data-icon="note"></span>Notizen</button>
+          <button type="button" role="tab" id="tab-lernen" data-tab="lernen" aria-controls="panel-lernen" aria-selected="false" tabindex="-1"><span data-icon="cap"></span>Lernen<span class="ops-nav__count" id="navDeckCount"></span></button>
+          <button type="button" role="tab" id="tab-alltag" data-tab="alltag" aria-controls="panel-alltag" aria-selected="false" tabindex="-1"><span data-icon="cloudSun"></span>Alltag<span class="ops-nav__count" id="navHabitCount"></span></button>
+          <button type="button" role="tab" id="tab-rechner" data-tab="rechner" aria-controls="panel-rechner" aria-selected="false" tabindex="-1"><span data-icon="calculator"></span>Rechner</button>
+          <button type="button" role="tab" id="tab-system" data-tab="system" aria-controls="panel-system" aria-selected="false" tabindex="-1"><span data-icon="sliders"></span>System</button>
+        </nav>
+
+        <div class="ops-panels">
+          <!-- ============================ AUFGABEN ============================ -->
+          <section class="tab-panel" role="tabpanel" id="panel-aufgaben" aria-labelledby="tab-aufgaben" tabindex="0">
+            <div class="tab-panel__head">
+              <h2>Aufgaben</h2>
+              <p>Priorität, Fälligkeitsdatum und Filter helfen beim Sortieren. Die Startseite zeigt automatisch deine wichtigsten offenen Aufgaben.</p>
+            </div>
+            <form class="card stack" id="taskForm" autocomplete="off" aria-label="Neue Aufgabe">
+              <div class="inline-form">
+                <label class="visually-hidden" for="taskText">Aufgabe</label>
+                <input class="input" id="taskText" type="text" maxlength="160" placeholder="Was ist zu tun?" required>
+                <button class="btn btn--primary" type="submit"><span data-icon="plus"></span>Hinzufügen</button>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label" for="taskPriority">Priorität</label>
+                  <select class="select input--sm" id="taskPriority">
+                    <option value="normal" selected>Normal</option>
+                    <option value="high">Hoch</option>
+                    <option value="low">Niedrig</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="label" for="taskDue">Fällig am <span class="faint" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+                  <input class="input input--sm" id="taskDue" type="date">
+                </div>
+              </div>
+            </form>
+
+            <section class="card" aria-labelledby="taskListTitle">
+              <div class="card__head" style="flex-wrap:wrap;gap:.75rem">
+                <div>
+                  <p class="eyebrow">Liste</p>
+                  <h3 class="card__title" id="taskListTitle" style="font-size:var(--text-xl)">Deine Aufgaben</h3>
+                </div>
+                <div class="cluster">
+                  <div class="segmented" role="group" aria-label="Aufgaben filtern" id="taskFilter">
+                    <button type="button" data-filter="all" aria-pressed="true">Alle</button>
+                    <button type="button" data-filter="open" aria-pressed="false">Offen</button>
+                    <button type="button" data-filter="done" aria-pressed="false">Erledigt</button>
+                  </div>
+                  <button class="btn btn--ghost btn--sm" type="button" id="taskClearDone"><span data-icon="trash"></span>Erledigte löschen</button>
+                </div>
+              </div>
+              <div id="taskList" class="task-list"></div>
+              <div class="state" id="taskEmpty" hidden>
+                <span data-icon="checkCircle"></span>
+                <strong id="taskEmptyTitle">Noch keine Aufgaben</strong>
+                <span id="taskEmptyText">Schreib oben deine erste Aufgabe – sie erscheint auch auf der Startseite.</span>
+              </div>
+              <div class="card__foot">
+                <span id="taskStats" aria-live="polite">0 offen · 0 erledigt</span>
+                <span class="mono" id="taskSaved">lokal gespeichert</span>
+              </div>
+            </section>
+          </section>
+
+          <!-- ============================ FOKUS ============================ -->
+          <section class="tab-panel" role="tabpanel" id="panel-fokus" aria-labelledby="tab-fokus" tabindex="0" hidden>
+            <div class="tab-panel__head">
+              <h2>Fokus</h2>
+              <p>Der Timer läuft über alle Seiten hinweg weiter – auch wenn du zu Nachrichten oder Mathe wechselst. Nach jeder Session wird sie im Tagesprotokoll gezählt.</p>
+            </div>
+            <section class="card" aria-label="Fokus-Timer">
+              <div class="timer-display">
+                <div class="timer-ring" role="timer" aria-label="Verbleibende Fokuszeit">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="timer-ring__track" cx="60" cy="60" r="52"></circle>
+                    <circle class="timer-ring__bar" id="opTimerBar" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+                  </svg>
+                  <div class="timer-ring__center">
+                    <span class="timer-ring__time" id="opTimerTime">25:00</span>
+                    <span class="timer-ring__mode" id="opTimerMode">Fokus</span>
+                  </div>
+                </div>
+                <div class="timer-side">
+                  <p class="timer-side__status" id="opTimerStatus" aria-live="polite">Bereit, wenn du es bist.</p>
+                  <div class="cluster">
+                    <button class="btn btn--primary" type="button" id="opTimerToggle"><span data-icon="play"></span><span>Start</span></button>
+                    <button class="btn btn--ghost" type="button" id="opTimerReset" aria-label="Timer zurücksetzen"><span data-icon="rotate"></span>Zurücksetzen</button>
+                  </div>
+                  <div class="chip-group" role="group" aria-label="Timerlänge wählen">
+                    <button class="chip" type="button" data-op-preset="25" aria-pressed="true">25 min</button>
+                    <button class="chip" type="button" data-op-preset="50" aria-pressed="false">50 min</button>
+                    <button class="chip" type="button" data-op-preset="15" data-mode="break" aria-pressed="false">15 min Pause</button>
+                    <button class="chip" type="button" data-op-preset="5" data-mode="break" aria-pressed="false">5 min Pause</button>
+                  </div>
+                  <div class="inline-form" style="max-width:19rem">
+                    <label class="visually-hidden" for="opTimerCustom">Eigene Minutenzahl</label>
+                    <input class="input input--sm mono" id="opTimerCustom" type="number" min="1" max="240" step="1" placeholder="Eigene Minuten (1–240)">
+                    <button class="btn btn--sm" type="button" id="opTimerCustomGo">Setzen</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div class="stat-mini-grid" aria-live="polite">
+              <div class="res-tile"><div class="res-tile__label">Heute Fokus</div><div class="res-tile__value" id="focusTodayMin">0 min</div></div>
+              <div class="res-tile"><div class="res-tile__label">Sessions heute</div><div class="res-tile__value" id="focusTodaySessions">0</div></div>
+              <div class="res-tile"><div class="res-tile__label">Diese Woche</div><div class="res-tile__value" id="focusWeekMin">0 min</div></div>
+              <div class="res-tile"><div class="res-tile__label">Fokus-Tage in Folge</div><div class="res-tile__value" id="focusStreak">0</div></div>
+            </div>
+            <div class="card">
+              <div class="card__head">
+                <div><p class="eyebrow">Protokoll</p><h3 class="card__title" style="font-size:var(--text-xl)">Letzte Sessions</h3></div>
+                <button class="btn btn--ghost btn--sm" type="button" id="focusClearLog"><span data-icon="trash"></span>Protokoll leeren</button>
+              </div>
+              <div id="focusLogList"></div>
+            </div>
+            <div class="card">
+              <div class="card__head" style="margin-bottom:.4rem">
+                <div><p class="eyebrow">Benachrichtigung</p><h3 class="card__title" style="font-size:var(--text-xl)">Timer-Ende melden</h3></div>
+              </div>
+              <div class="cluster" style="justify-content:space-between">
+                <p class="hint" style="margin:0;flex:1;min-width:14rem">Optional: Der Browser meldet sich am Ende einer Session, auch wenn der Tab im Hintergrund ist.</p>
+                <button class="btn btn--sm" type="button" id="notifyBtn"><span data-icon="alert"></span><span id="notifyBtnText">Benachrichtigungen erlauben</span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================ NOTIZEN ============================ -->
+          <section class="tab-panel" role="tabpanel" id="panel-notizen" aria-labelledby="tab-notizen" tabindex="0" hidden>
+            <div class="tab-panel__head">
+              <h2>Notizen</h2>
+              <p>Ein großer Notizblock mit Markdown-Vorschau. Dieselbe Notiz erscheint auf der Startseite – Änderungen werden automatisch gespeichert.</p>
+            </div>
+            <section class="card" aria-label="Notizblock">
+              <div class="cluster" style="justify-content:space-between;margin-bottom:.75rem">
+                <div class="cluster">
+                  <button class="btn btn--sm" type="button" id="notesPreviewToggle" aria-pressed="false"><span data-icon="eye"></span><span>Vorschau</span></button>
+                  <button class="btn btn--sm btn--ghost" type="button" id="notesCopy"><span data-icon="copy"></span>Kopieren</button>
+                  <button class="btn btn--sm btn--ghost" type="button" id="notesDownload"><span data-icon="download"></span>.md</button>
+                </div>
+                <button class="btn btn--sm btn--ghost" type="button" id="notesDelete"><span data-icon="trash"></span>Leeren</button>
+              </div>
+              <label class="visually-hidden" for="notesArea">Notiz</label>
+              <textarea class="textarea mono" id="notesArea" rows="14" maxlength="50000" placeholder="Schreib los … Markdown wird in der Vorschau unterstützt (# Überschrift, **fett**, - Listen, `code`)." style="line-height:1.75;min-height:19rem"></textarea>
+              <div class="md-preview" id="notesPreview" hidden></div>
+              <div class="card__foot" style="margin-top:.8rem;padding-top:.7rem">
+                <span id="notesStatus" aria-live="polite">Wird lokal gespeichert</span>
+                <span class="mono" id="notesStats">0 Zeichen · 0 Wörter</span>
+              </div>
+            </section>
+          </section>
+
+          <!-- ============================ LERNEN ============================ -->
+          <section class="tab-panel" role="tabpanel" id="panel-lernen" aria-labelledby="tab-lernen" tabindex="0" hidden>
+            <div class="tab-panel__head">
+              <h2>Lernkarten</h2>
+              <p>Karteikarten im Frage-Antwort-Format. „Gewusst“ merkt sich deinen Fortschritt, „Nochmal“ nimmt die Karte wieder in die Runde.</p>
+            </div>
+            <div class="tool-grid" style="grid-template-columns:minmax(0,1fr)">
+              <section class="card" aria-label="Karteikarte">
+                <div class="card__head">
+                  <div><p class="eyebrow">Üben</p><h3 class="card__title" style="font-size:var(--text-xl)">Aktuelle Karte</h3></div>
+                  <span class="badge" id="studyBadge">0 / 0 gewusst</span>
+                </div>
+                <div id="studyArea">
+                  <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Karteikarte – klicken oder Leertaste drücken zum Umdrehen" aria-pressed="false">
+                    <div class="flashcard__inner">
+                      <div class="flashcard__face">
+                        <span class="flashcard__hint">Frage</span>
+                        <div class="flashcard__text" id="cardFrontQ">–</div>
+                        <span class="hint" style="margin:0">Klicken oder <kbd>Leertaste</kbd> zum Umdrehen</span>
+                      </div>
+                      <div class="flashcard__face flashcard__face--back">
+                        <span class="flashcard__hint">Antwort</span>
+                        <div class="flashcard__text" id="cardBackA">–</div>
+                        <span class="hint" style="margin:0">Antwort bewerten</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cluster" style="justify-content:space-between;margin-top:1rem">
+                    <button class="btn" type="button" id="cardAgain"><span data-icon="rotate"></span>Nochmal <kbd>←</kbd></button>
+                    <div class="cluster">
+                      <button class="btn btn--ghost btn--sm" type="button" id="cardShuffle"><span data-icon="shuffle"></span>Mischen</button>
+                      <button class="btn btn--primary" type="button" id="cardKnown"><span data-icon="check"></span>Gewusst <kbd>→</kbd></button>
+                    </div>
+                  </div>
+                  <div class="progress" style="margin-top:1rem" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="studyProgress"><i style="width:0%"></i></div>
+                </div>
+                <div class="state" id="studyEmpty" hidden>
+                  <span data-icon="cap"></span>
+                  <strong>Noch keine Lernkarten</strong>
+                  <span>Lege rechts deine erste Karte mit Frage und Antwort an.</span>
+                </div>
+              </section>
+            </div>
+            <section class="card" aria-labelledby="deckTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Verwalten</p><h3 class="card__title" id="deckTitle" style="font-size:var(--text-xl)">Kartenstapel</h3></div>
+                <button class="btn btn--ghost btn--sm" type="button" id="deckResetKnown"><span data-icon="rotate"></span>Fortschritt zurücksetzen</button>
+              </div>
+              <form class="form-grid" id="cardForm" autocomplete="off">
+                <div class="field">
+                  <label class="label" for="cardQ">Frage / Vorderseite</label>
+                  <textarea class="textarea" id="cardQ" rows="2" maxlength="500" placeholder="z. B. Was besagt der Satz des Pythagoras?" required></textarea>
+                </div>
+                <div class="field">
+                  <label class="label" for="cardA">Antwort / Rückseite</label>
+                  <textarea class="textarea" id="cardA" rows="2" maxlength="1000" placeholder="z. B. a² + b² = c²" required></textarea>
+                </div>
+                <div class="span-all cluster">
+                  <button class="btn btn--primary" type="submit"><span data-icon="plus"></span>Karte hinzufügen</button>
+                  <span class="hint" style="margin:0" id="deckCount">0 Karten</span>
+                </div>
+              </form>
+              <div id="deckList" style="margin-top:.6rem"></div>
+            </section>
+          </section>
+
+          <!-- ============================ ALLTAG ============================ -->
+          <section class="tab-panel" role="tabpanel" id="panel-alltag" aria-labelledby="tab-alltag" tabindex="0" hidden>
+            <div class="tab-panel__head">
+              <h2>Alltag</h2>
+              <p>Wetter, Weltuhren, Countdowns und Gewohnheiten – die täglichen Begleiter, alle auf diesem Gerät gespeichert.</p>
+            </div>
+
+            <!-- Wetter -->
+            <section class="card" id="wetter" aria-labelledby="wxTitle">
+              <div class="card__head" style="flex-wrap:wrap;gap:.75rem">
+                <div>
+                  <p class="eyebrow">Open-Meteo · live</p>
+                  <h3 class="card__title" id="wxTitle" style="font-size:var(--text-xl)">Wetter</h3>
+                  <p class="card__sub" id="wxPlace">Landau in der Pfalz</p>
+                </div>
+                <div class="cluster">
+                  <form class="inline-form" id="wxForm" style="min-width:0" autocomplete="off">
+                    <label class="visually-hidden" for="wxCity">Ort suchen</label>
+                    <input class="input input--sm" id="wxCity" type="search" placeholder="Ort suchen …" style="width:11rem">
+                    <button class="btn btn--sm btn--primary" type="submit">Suchen</button>
+                  </form>
+                  <button class="btn btn--sm" type="button" id="wxLocate" title="Aktuellen Standort verwenden"><span data-icon="pin"></span>Standort</button>
+                  <button class="icon-btn icon-btn--ghost icon-btn--sm" type="button" id="wxRefresh" aria-label="Wetter aktualisieren" title="Aktualisieren"><span data-icon="refresh"></span></button>
+                </div>
+              </div>
+              <p class="hint" id="wxStatus" aria-live="polite" style="margin-bottom:.9rem">Wetter wird geladen …</p>
+              <div id="wxBody">
+                <div class="weather-current">
+                  <div class="weather-current__main">
+                    <div class="weather-current__icon" id="wxIcon"><span data-icon="cloud"></span></div>
+                    <div>
+                      <div class="weather-temp" id="wxTemp">–°</div>
+                      <div class="weather-desc" id="wxDesc">–</div>
+                    </div>
+                  </div>
+                  <dl class="weather-facts" style="margin:0;flex:1;min-width:15rem;max-width:26rem">
+                    <div class="weather-fact"><dt>Gefühlt</dt><dd id="wxFeels">–</dd></div>
+                    <div class="weather-fact"><dt>Wind</dt><dd id="wxWind">–</dd></div>
+                    <div class="weather-fact"><dt>Luftfeuchte</dt><dd id="wxHumidity">–</dd></div>
+                    <div class="weather-fact"><dt>Regenrisiko</dt><dd id="wxPrecip">–</dd></div>
+                    <div class="weather-fact"><dt>Sonnenaufgang</dt><dd id="wxSunrise">–</dd></div>
+                    <div class="weather-fact"><dt>Sonnenuntergang</dt><dd id="wxSunset">–</dd></div>
+                  </dl>
+                </div>
+                <div class="forecast-grid" id="wxForecast" aria-live="off"></div>
+              </div>
+              <div id="wxError" hidden></div>
+            </section>
+
+            <!-- Weltuhren -->
+            <section class="card" id="uhren" aria-labelledby="clocksTitle">
+              <div class="card__head" style="flex-wrap:wrap;gap:.75rem">
+                <div>
+                  <p class="eyebrow">Zeitzonen · live</p>
+                  <h3 class="card__title" id="clocksTitle" style="font-size:var(--text-xl)">Weltuhren</h3>
+                  <p class="card__sub">Sommer- und Winterzeit werden automatisch berücksichtigt.</p>
+                </div>
+                <form class="cluster" id="clockForm" style="gap:.4rem">
+                  <label class="visually-hidden" for="clockZone">Zeitzone hinzufügen</label>
+                  <select class="select input--sm" id="clockZone" style="width:auto;max-width:13rem"></select>
+                  <button class="btn btn--sm btn--primary" type="submit"><span data-icon="plus"></span>Hinzufügen</button>
+                </form>
+              </div>
+              <div class="clock-grid" id="clockGrid"></div>
+            </section>
+
+            <!-- Countdowns -->
+            <section class="card" id="countdown" aria-labelledby="cdTitle">
+              <div class="card__head">
+                <div>
+                  <p class="eyebrow">Meilensteine</p>
+                  <h3 class="card__title" id="cdTitle" style="font-size:var(--text-xl)">Countdowns</h3>
+                </div>
+              </div>
+              <form class="form-grid" id="cdForm" autocomplete="off">
+                <div class="field">
+                  <label class="label" for="cdLabel">Worum geht es?</label>
+                  <input class="input input--sm" id="cdLabel" type="text" maxlength="60" placeholder="z. B. Klausur Mathe" required>
+                </div>
+                <div class="field">
+                  <label class="label" for="cdAt">Datum &amp; Uhrzeit</label>
+                  <input class="input input--sm" id="cdAt" type="datetime-local" required>
+                </div>
+                <div class="span-all cluster">
+                  <button class="btn btn--sm btn--primary" type="submit"><span data-icon="plus"></span>Countdown anlegen</button>
+                  <span class="hint" style="margin:0">Mehrere Countdowns möglich.</span>
+                </div>
+              </form>
+              <div class="countdown-list" id="cdList" style="margin-top:.9rem"></div>
+              <div class="state" id="cdEmpty" hidden>
+                <span data-icon="timer"></span>
+                <strong>Kein Countdown aktiv</strong>
+                <span>Lege oben einen Termin an – die verbleibende Zeit wird live heruntergezählt.</span>
+              </div>
+            </section>
+
+            <!-- Gewohnheiten -->
+            <section class="card" id="gewohnheiten" aria-labelledby="habitTitle">
+              <div class="card__head">
+                <div>
+                  <p class="eyebrow">Tägliches Check-in</p>
+                  <h3 class="card__title" id="habitTitle" style="font-size:var(--text-xl)">Gewohnheiten</h3>
+                  <p class="card__sub">Tippe auf eine Gewohnheit, um sie für heute abzuhaken. Die Punkte zeigen die letzten sieben Tage.</p>
+                </div>
+                <button class="btn btn--ghost btn--sm" type="button" id="habitResetToday"><span data-icon="rotate"></span>Heute zurücksetzen</button>
+              </div>
+              <form class="inline-form" id="habitForm" autocomplete="off" style="margin-bottom:.6rem">
+                <label class="visually-hidden" for="habitInput">Neue Gewohnheit</label>
+                <input class="input input--sm" id="habitInput" type="text" maxlength="60" placeholder="Neue Gewohnheit, z. B. 20 Minuten lesen" required>
+                <button class="btn btn--sm btn--primary" type="submit"><span data-icon="plus"></span>Hinzufügen</button>
+              </form>
+              <div class="habit-list" id="habitList"></div>
+              <div class="state" id="habitEmpty" hidden>
+                <span data-icon="target"></span>
+                <strong>Noch keine Gewohnheiten</strong>
+                <span>Lege oben deine erste Gewohnheit an und baue eine Serie auf.</span>
+              </div>
+              <div class="card__foot">
+                <span id="habitSummary" aria-live="polite">0 von 0 heute erledigt</span>
+                <span class="mono">7-Tage-Serie</span>
+              </div>
+            </section>
+          </section>
+
+          <!-- ============================ RECHNER ============================ -->
+          <section class="tab-panel" role="tabpanel" id="panel-rechner" aria-labelledby="tab-rechner" tabindex="0" hidden>
+            <div class="tab-panel__head">
+              <h2>Rechner</h2>
+              <p>Taschenrechner mit Verlauf (geteilt mit dem Mathe-Labor), Einheiten-Umrechner und Textanalyse mit Lesbarkeitsindex.</p>
+            </div>
+
+            <!-- Taschenrechner -->
+            <section class="card" aria-labelledby="opCalcTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Ausdrücke</p><h3 class="card__title" id="opCalcTitle" style="font-size:var(--text-xl)">Taschenrechner</h3></div>
+                <button class="icon-btn icon-btn--ghost icon-btn--sm" type="button" id="opCalcClearHistory" aria-label="Verlauf löschen" title="Verlauf löschen"><span data-icon="trash"></span></button>
+              </div>
+              <div class="inline-form">
+                <label class="visually-hidden" for="opCalcExpr">Ausdruck</label>
+                <input class="input mono" id="opCalcExpr" value="(7+5)*3^2/4" autocomplete="off" spellcheck="false">
+                <button class="btn btn--primary" type="button" id="opCalcGo">Berechnen</button>
+              </div>
+              <div class="calc-display mono" id="opCalcValue" aria-live="polite">–</div>
+              <p class="hint" id="opCalcNote">Unterstützt + − * / ^ %, Klammern, sin, cos, tan, sqrt, ln, log, pi, e.</p>
+              <div class="formula-chips">
+                <button type="button" data-opcalc="sqrt(2)">√2</button>
+                <button type="button" data-opcalc="sin(pi/6)">sin(π/6)</button>
+                <button type="button" data-opcalc="100*1.19">100 × 1,19</button>
+                <button type="button" data-opcalc="2^10">2^10</button>
+                <button type="button" data-opcalc="log(1000)">log(1000)</button>
+              </div>
+              <div class="calc-history" id="opCalcHistory" style="margin-top:.8rem"></div>
+            </section>
+
+            <!-- Einheiten -->
+            <section class="card" aria-labelledby="unitTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Umrechnen</p><h3 class="card__title" id="unitTitle" style="font-size:var(--text-xl)">Einheiten-Umrechner</h3></div>
+                <div class="field" style="min-width:10rem">
+                  <label class="visually-hidden" for="unitCat">Kategorie</label>
+                  <select class="select input--sm" id="unitCat">
+                    <option value="laenge">Länge</option>
+                    <option value="masse">Masse</option>
+                    <option value="temperatur">Temperatur</option>
+                    <option value="volumen">Volumen</option>
+                    <option value="flaeche">Fläche</option>
+                    <option value="geschwindigkeit">Geschwindigkeit</option>
+                    <option value="zeit">Zeit</option>
+                    <option value="daten">Datenmengen</option>
+                    <option value="energie">Energie</option>
+                    <option value="druck">Druck</option>
+                  </select>
+                </div>
+              </div>
+              <div class="unit-row">
+                <div class="field unit-row__value">
+                  <label class="label" for="unitValue">Wert</label>
+                  <input class="input mono" id="unitValue" type="number" value="1" step="any" inputmode="decimal">
+                </div>
+                <div class="field">
+                  <label class="label" for="unitFrom">Von</label>
+                  <select class="select" id="unitFrom"></select>
+                </div>
+                <button class="icon-btn swap-btn" type="button" id="unitSwap" aria-label="Einheiten tauschen" title="Tauschen"><span data-icon="shuffle"></span></button>
+                <div class="field">
+                  <label class="label" for="unitTo">Nach</label>
+                  <select class="select" id="unitTo"></select>
+                </div>
+              </div>
+              <div class="result" style="margin-top:1rem">
+                <div class="result__label">Ergebnis</div>
+                <div class="convert-result mono" id="unitResult" aria-live="polite">–</div>
+                <div class="hint" id="unitNote">Wähle Kategorie und Einheiten – das Ergebnis aktualisiert sich sofort.</div>
+              </div>
+            </section>
+
+            <!-- Textanalyse -->
+            <section class="card" aria-labelledby="textTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Schreiben</p><h3 class="card__title" id="textTitle" style="font-size:var(--text-xl)">Textanalyse</h3></div>
+                <button class="btn btn--ghost btn--sm" type="button" id="textClear"><span data-icon="trash"></span>Leeren</button>
+              </div>
+              <label class="visually-label label" for="textInput">Text einfügen oder schreiben</label>
+              <textarea class="textarea" id="textInput" rows="6" maxlength="30000" placeholder="Hier Text einfügen – Zeichen, Wörter, Sätze, Lesbarkeit und häufigste Wörter werden live berechnet."></textarea>
+              <div id="textStats" class="stat-mini-grid" style="margin-top:.9rem" aria-live="polite"></div>
+              <div id="textReadability" style="margin-top:.7rem"></div>
+              <div class="label" style="margin:1rem 0 .4rem">Häufigste Wörter</div>
+              <div class="word-freq" id="textFreq"></div>
+            </section>
+          </section>
+
+          <!-- ============================ SYSTEM ============================ -->
+          <section class="tab-panel" role="tabpanel" id="panel-system" aria-labelledby="tab-system" tabindex="0" hidden>
+            <div class="tab-panel__head">
+              <h2>System</h2>
+              <p>Diagnose, Sprachsteuerung, Design-Einstellungen und Backup – alles an einem Ort.</p>
+            </div>
+
+            <!-- Einstellungen -->
+            <section class="card" aria-labelledby="setTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Darstellung</p><h3 class="card__title" id="setTitle" style="font-size:var(--text-xl)">Einstellungen</h3></div>
+              </div>
+              <div class="settings-list">
+                <div class="setting-row">
+                  <div class="setting-row__label"><strong>Design</strong><small>System folgt der Einstellung deines Geräts.</small></div>
+                  <div class="segmented" role="group" aria-label="Design wählen" id="setTheme">
+                    <button type="button" data-theme-set="system" aria-pressed="true">System</button>
+                    <button type="button" data-theme-set="light" aria-pressed="false">Hell</button>
+                    <button type="button" data-theme-set="dark" aria-pressed="false">Dunkel</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-row__label"><strong>Akzentfarbe</strong><small>Gilt für Buttons, Diagramme und Markierungen.</small></div>
+                  <div class="swatches" role="group" aria-label="Akzentfarbe wählen" id="setAccent">
+                    <button class="swatch swatch--ember" type="button" data-accent-set="ember" aria-pressed="true" aria-label="Ember (Terrakotta)"></button>
+                    <button class="swatch swatch--ocean" type="button" data-accent-set="ocean" aria-pressed="false" aria-label="Ocean (Blau)"></button>
+                    <button class="swatch swatch--forest" type="button" data-accent-set="forest" aria-pressed="false" aria-label="Forest (Grün)"></button>
+                    <button class="swatch swatch--violet" type="button" data-accent-set="violet" aria-pressed="false" aria-label="Violet (Violett)"></button>
+                    <button class="swatch swatch--ink" type="button" data-accent-set="ink" aria-pressed="false" aria-label="Ink (Monochrom)"></button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-row__label"><strong>Bewegung</strong><small>„Reduziert“ schaltet Animationen und Übergänge ab.</small></div>
+                  <div class="segmented" role="group" aria-label="Bewegung wählen" id="setMotion">
+                    <button type="button" data-motion-set="system" aria-pressed="true">System</button>
+                    <button type="button" data-motion-set="reduced" aria-pressed="false">Reduziert</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-row__label"><strong>Ton bei Timer-Ende</strong><small>Kurzer Doppelton, wenn eine Fokus-Session endet.</small></div>
+                  <label class="toggle" for="setSound">
+                    <input type="checkbox" id="setSound">
+                    <span class="toggle__track" aria-hidden="true"></span>
+                    <span class="sr-only-text">Ton aktivieren</span>
+                  </label>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-row__label"><strong>Shortcut</strong><small>Mit <kbd>?</kbd> alle Tastenkürzel anzeigen, mit <kbd>T</kbd> das Design wechseln.</small></div>
+                  <button class="btn btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Übersicht</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Backup -->
+            <section class="card" aria-labelledby="backupTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Datensicherung</p><h3 class="card__title" id="backupTitle" style="font-size:var(--text-xl)">Backup &amp; Import</h3></div>
+                <span class="badge" id="storageUsage">–</span>
+              </div>
+              <p class="hint" style="margin:0 0 .9rem">Sichert alle hs:*-Daten (Aufgaben, Notizen, Lernkarten, Gewohnheiten, Einstellungen …) als JSON-Datei. Beim Import kannst du zusammenführen oder ersetzen.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <span class="label">Export</span>
+                  <button class="btn btn--primary" type="button" id="exportData" style="justify-content:center"><span data-icon="download"></span>Backup herunterladen</button>
+                </div>
+                <div class="field">
+                  <span class="label">Importmodus</span>
+                  <select class="select" id="importMode">
+                    <option value="merge">Zusammenführen (empfohlen)</option>
+                    <option value="replace">Ersetzen (vorher Bestätigung)</option>
+                  </select>
+                </div>
+                <div class="field span-all">
+                  <label class="label" for="importFile">Backup-Datei wählen</label>
+                  <input class="input" id="importFile" type="file" accept="application/json,.json">
+                </div>
+              </div>
+              <div id="backupStatus" class="hint" aria-live="polite" style="margin-top:.6rem"></div>
+              <div class="result" style="margin-top:1rem">
+                <div class="result__label">Gefahr</div>
+                <div class="cluster" style="justify-content:space-between">
+                  <p class="small muted" style="flex:1;min-width:14rem;margin:0">Alle lokal gespeicherten Daten dieser Seite (hs:*) löschen und in den Ausgangszustand zurückversetzen.</p>
+                  <button class="btn btn--danger btn--sm" type="button" id="resetAll"><span data-icon="trash"></span>Alles zurücksetzen</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Sprache -->
+            <section class="card" aria-labelledby="voiceTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Sprachbedienung</p><h3 class="card__title" id="voiceTitle" style="font-size:var(--text-xl)">Sprachbefehle</h3></div>
+                <span class="badge" id="voiceSupport">wird geprüft</span>
+              </div>
+              <div class="cluster" style="gap:1rem">
+                <div class="voice-orb" id="voiceOrb" aria-hidden="true"><span data-icon="mic"></span></div>
+                <button class="btn btn--primary btn--sm" type="button" id="voiceListen"><span data-icon="mic"></span><span id="voiceListenText">Zuhören</span></button>
+                <button class="btn btn--sm" type="button" id="voiceSpeak"><span data-icon="volume"></span>Begrüßung vorlesen</button>
+                <span class="status small muted" id="voiceStatus" aria-live="polite">Noch nicht gestartet.</span>
+              </div>
+              <div class="callout voice-heard" id="voiceHeard" aria-live="polite" style="margin-top:.9rem">Erkannte Sprache erscheint hier …</div>
+              <div class="steps" style="margin-top:.9rem">
+                <strong>Beispiele</strong>
+                <ul>
+                  <li><span class="mono">„Neue Aufgabe Mathe lernen“</span> – legt eine Aufgabe an</li>
+                  <li><span class="mono">„Timer starten“</span> · <span class="mono">„Timer pausieren“</span> · <span class="mono">„Timer zurücksetzen“</span></li>
+                  <li><span class="mono">„Notiz …“</span> – hängt Text an die Notiz an</li>
+                  <li><span class="mono">„Wetter in Berlin“</span> – wechselt den Wetterort</li>
+                  <li><span class="mono">„Öffne Mathe“</span> · <span class="mono">„Öffne Märkte“</span> · <span class="mono">„Öffne Chemie“</span></li>
+                  <li><span class="mono">„Karte umdrehen“</span> · <span class="mono">„Karte gewusst“</span></li>
+                </ul>
+              </div>
+              <p class="hint" style="margin-top:.6rem">Die Spracherkennung nutzt die Web Speech API deines Browsers (in Chrome/Edge und teils Safari verfügbar). Audio wird vom Browser verarbeitet – dieser Seite wird kein Ton gespeichert.</p>
+            </section>
+
+            <!-- Diagnose -->
+            <section class="card" aria-labelledby="diagTitle">
+              <div class="card__head">
+                <div><p class="eyebrow">Live-Check</p><h3 class="card__title" id="diagTitle" style="font-size:var(--text-xl)">Diagnose</h3></div>
+                <button class="btn btn--sm btn--ghost" type="button" id="diagRefresh"><span data-icon="refresh"></span>Aktualisieren</button>
+              </div>
+              <dl class="sys-grid" id="diagGrid" aria-live="polite"></dl>
+              <div class="cluster" style="margin-top:.9rem">
+                <button class="btn btn--sm" type="button" id="copyDiag"><span data-icon="copy"></span>Diagnose kopieren</button>
+                <span class="hint" style="margin:0" id="diagNote">Werte werden lokal im Browser ermittelt.</span>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>© <span data-year></span> Hannes Scherthan <span class="dot"></span> <span class="mono">h4nn3sul</span></span>
+      <div class="footer-links">
+        <button class="btn btn--ghost btn--sm" type="button" data-shortcuts-open><span data-icon="keyboard"></span>Tastenkürzel</button>
+        <a href="https://github.com/H4nn3sUL/web-h4nn3sul" target="_blank" rel="noopener">GitHub <span data-icon="arrowUpRight"></span></a>
+        <span class="badge">lokal gespeichert</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Schnellnavigation">
+    <ul>
+      <li><a href="index.html"><span data-icon="home"></span>Start</a></li>
+      <li><a href="news.html"><span data-icon="news"></span>News</a></li>
+      <li><a href="markets.html"><span data-icon="chart"></span>Märkte</a></li>
+      <li><a href="math.html"><span data-icon="sigma"></span>Mathe</a></li>
+      <li><a href="chemistry.html"><span data-icon="flask"></span>Chemie</a></li>
+      <li><a href="ops.html" aria-current="page"><span data-icon="grid"></span>Tools</a></li>
+    </ul>
+  </nav>
+</body>
+</html>
